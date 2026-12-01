@@ -11,7 +11,7 @@ Interface in **English, Italian and Simplified Chinese** (selector at the top ri
 ## What it shows
 
 - **Orthogonal projections (Monge)**: three projection planes (vertical VP, horizontal HP, lateral LP) with the solid in the first dihedral. The *Folding of the planes* slider rotates HP and LP around their intersections with VP until the drawing sheet appears: front view, plan and side view with ground line and projector lines. Vertex letters (A, A″, A′, A‴ …), coincident projections (≡) and traces are labelled; notation follows the chosen language.
-- **Orthogonal axonometry**: isometric; with the advanced mode also dimetric and trimetric.
+- **Orthogonal axonometry**: isometric; in *Composition* also dimetric and trimetric.
 - **Oblique axonometry**: cavalier, cabinet (reduced cavalier), monometric (vertical plane); planometric, reduced planometric and military (horizontal plane).
 - **Perspective**: frontal (one vanishing point), accidental (two) and three-point, with horizon line, ground line, principal point and vanishing points. On the sheet: the folded plan below the ground line, or a **pilot plan** with the distance of every trace from the foot of the principal point; in three-point perspective, a side elevation with the picture plane seen edge-on. In frontal and accidental perspective the solid stays upright and only its base turns.
 - **Solids**: cube, cuboid and square pyramid; prisms and pyramids on triangular, pentagonal, hexagonal and octagonal bases; cylinder, cone and sphere (the apparent contour is drawn); and the **ZYpsilon logo in 3D**. Vertex letters on polyhedra; on curved solids on their defining points.

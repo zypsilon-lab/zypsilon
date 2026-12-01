@@ -11,7 +11,7 @@ Interfaccia in **inglese, italiano e cinese semplificato** (selettore in alto a 
 ## Cosa mostra
 
 - **Proiezioni ortogonali (Monge)**: tre piani di proiezione (verticale PV, orizzontale PO, laterale PL) con il solido nel primo diedro. Il cursore *Ribaltamento dei piani* ruota PO e PL attorno alle intersezioni con PV fino a ottenere il foglio da disegno: prospetto, pianta e vista laterale con linea di terra e linee di richiamo. Le lettere dei vertici (A, A″, A′, A‴ …), le proiezioni coincidenti (≡) e le tracce sono indicate; la notazione segue la lingua scelta.
-- **Assonometria ortogonale**: isometrica; in modalità avanzata anche dimetrica e trimetrica.
+- **Assonometria ortogonale**: isometrica; in *Composizione* anche dimetrica e trimetrica.
 - **Assonometria obliqua**: cavaliera, cabinet (cavaliera ridotta), monometrica (piano verticale); planometrica, planometrica ridotta e militare (piano orizzontale).
 - **Prospettiva**: frontale (un punto di fuga), accidentale (due) e a tre punti di fuga, con linea d'orizzonte, linea di terra, punto principale e punti di fuga. Sul foglio: la pianta ribaltata sotto la linea di terra, oppure una **pianta pilota** con la distanza di ogni traccia da PT; nella prospettiva a quadro inclinato, l'alzato laterale con il quadro di taglio. Nella frontale e nell'accidentale il solido resta in piedi e ruota solo la base.
 - **Solidi**: cubo, parallelepipedo e piramide a base quadrata; prismi e piramidi a base triangolare, pentagonale, esagonale e ottagonale; cilindro, cono e sfera (con il contorno apparente); e il **logo ZYpsilon in 3D**. Lettere sui vertici dei poliedri; sui solidi curvi, sui punti che li definiscono.

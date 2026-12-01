@@ -1,6 +1,6 @@
 # ZYpsilon · Projection lab
 
-> Free interactive 3D laboratory for descriptive geometry (geometria descrittiva): orthogonal projections (Monge), axonometry, perspective, shadows, sections with a cutting plane and interpenetration of two solids. Runs in the browser, nothing to install. Interface in Italian, English and Chinese. By Baires Raffaelli. Free for study, teaching and research (PolyForm Noncommercial 1.0.0).
+> Free interactive 3D laboratory for descriptive geometry (geometria descrittiva): orthogonal projections (Monge), axonometry, perspective, shadows, sections with a cutting plane, interpenetration of solids, plane figures, geometric entities (points, lines and planes by their traces) and curved solids in perspective built as by hand. Runs in the browser, nothing to install. Interface in Italian, English and Chinese. By Baires Raffaelli. Free for study, teaching and research (PolyForm Noncommercial 1.0.0).
 
 ## Use
 - [Open the app](https://www.zypsilon.com/): choose a projection type, rotate the view, move the solid, cut it, lay the drawing out on an A4/A3/A2 sheet and download PNG or PDF.

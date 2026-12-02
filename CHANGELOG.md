@@ -2,6 +2,21 @@
 
 All notable changes to ZYpsilon. Dates are release dates. · [Italiano](#italiano) · [中文](#中文)
 
+## 1.3.1 — 2026-12-02
+
+### Added
+- **Examples menu by topic**: 67 configurations taken from descriptive-geometry textbooks, grouped as *Orthogonal projections*, *Solid compositions*, *Sections*, *Interpenetrations*, *Geometric entities and plane figures*, *Axonometry*, *Perspective* and *Shadows*. All measures are whole centimetres. The menu stays open until it is closed (×, Esc or the button again), so the configurations can be compared one after another; the one on screen is highlighted. Every example opens in the split view, 3D on the left and the drawing sheet on the right.
+- **Shadows on the orthogonal-projection sheet, constructed as by hand**: for every vertex the light ray in both projections down to the ground line, with its reference line; the shadow points named Aₒ and Aᵥ; the virtual shadow beyond the ground line (dashed) where the shadow passes from one plane to the other; the light direction r″ r′ next to the ground line. Cone: tangents to the base circle from the shadow of the apex and the separating generators. Sphere: the separating great circle with eight numbered points and their shadows.
+- **Sections of cylinder, cone and sphere**: the points used in the construction are numbered 1, 2, 3… in every view and in the folded true shape.
+- **Intersection Lab in perspective**: frontal and accidental perspective of compositions of up to four solids (not three-point perspective), with hidden edges seen from the viewpoint.
+- **Intersection Lab**: the projecting rays of every vertex of every solid are shown in the 3D view (and the reference lines on the sheet).
+- A prism lying on a lateral face keeps its position in frontal and accidental perspective.
+
+### Fixed
+- **Projection lines**: two examples of 1.3.0 switched the projection lines off, and they stayed off in every mode; examples no longer change what is shown.
+- **Intersection Lab**: the *Orthogonal projections* button under the red heading is back.
+- The sheet notice about a construction outside the border has a general text in orthogonal projections and axonometry, and a specific one in perspective.
+
 ## 1.3.0 — 2026-12-01
 
 ### Added
@@ -96,6 +111,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 ---
 
 ## Italiano
+**1.3.1** — Menù **Esempi per tipologia**: 67 configurazioni tratte dai libri di geometria descrittiva (proiezioni ortogonali, composizioni, sezioni, compenetrazioni, enti e figure piane, assonometria, prospettiva, ombre), misure in centimetri interi; il menù resta aperto finché non lo si chiude e ogni esempio si apre in vista divisa, 3D a sinistra e foglio a destra. **Ombre sul foglio delle proiezioni ortogonali costruite come a mano**: raggi in entrambe le proiezioni fino alla linea di terra con il richiamo, punti d'ombra Aₒ e Aᵥ, ombra virtuale tratteggiata dove l'ombra passa da un piano all'altro, direzione della luce r″ r′; cono con le tangenti e le generatrici di separazione, sfera con il cerchio di separazione e otto punti. Sezioni di cilindro, cono e sfera con i punti numerati. **Laboratorio di compenetrazione in prospettiva** centrale e accidentale, con i raggi di proiezione di tutti i vertici nella vista 3D. Corretti: linee di proiezione spente da due esempi della 1.3.0; tasto *Proiezioni ortogonali* nel laboratorio.
+
 **1.3.0** — Tre famiglie di oggetti: *Solidi*, *Figure piane* (quadrato, rettangolo, triangolo, pentagono, esagono, ottagono, cerchio, con *Isola il segmento*) ed *Enti geometrici* (punto, rette e piani definiti dalle tracce, con le condizioni di appartenenza in «Cosa succede» e i tasti di posizione del piano). Circonferenze con 4 punti sul diametro massimo in Monge e 8 punti in assonometria. Cilindro, cono e sfera in prospettiva costruiti come a mano: quadrato circoscritto (che ruota con il punto di vista nell'accidentale, frontale nella frontale) con mediane, diagonali, 8 punti, tracce e fughe; generatrici di contorno con i piani tangenti (V1, O′), costruzione di K′ e S′ e retta di misura delle altezze; sfera con cubo circoscritto, circonferenza massima e circonferenza di contatto. Foglio prospettico con pianta ribaltata o pianta pilota, tracce numerate con la distanza da PT, pannello con alzato laterale nella prospettiva a quadro inclinato. Nella frontale e nell'accidentale l'asse z del solido resta verticale; niente rotazione sul proprio asse per cilindro, cono, sfera e cerchio. Lab di compenetrazione fino a 4 solidi, con lucchetto e orientamento di spigoli e facce. Link con QR code, menu *Esempi*, *Modalità avanzata* rinominata *Composizione*.
 
 **1.2.3** — L'app si apre sulle proiezioni ortogonali «facce parallele ai piani» (i link e le scene salvate si aprono come prima); **piano di taglio**: compare inclinato di 30° rispetto a PO, ortogonale a PV e crescente da sinistra a destra (nel piano libero, rotazione 0° = questa posizione; le scene salvate prima vengono convertite), e nelle assonometrie con quadro orizzontale termina appena sopra il solido; **quadro orizzontale** (planometrica, planometrica ribassata, militare): il piano orizzontale coincide con il quadro e non viene disegnato, la linea di terra è sul bordo basso del quadro; pagine di presentazione in italiano, inglese e cinese, sitemap, `llms.txt` e dati strutturati per i motori di ricerca.
@@ -107,6 +124,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 **1.2.0** — Nuovo *Laboratorio di compenetrazione* (due solidi, piano secante scorrevole e animabile, punti della curva in Monge e assonometria); *retta di fuga dei raggi luminosi* tratteggiata; nelle ombre si disegnano solo i raggi dei vertici che delimitano il contorno; lettere del lab che si toccano si spostano da sole e sono un po' più piccole; revisione linguistica in italiano, inglese e cinese; funzionamento offline di `index.html`; README in inglese, italiano e cinese.
 
 ## 中文
+**1.3.1** — **按类型分组的“示例”菜单**：取自画法几何教材的 67 个场景（正投影、立体组合、截切、相贯、几何元素与平面图形、轴测图、透视、阴影），尺寸均为整厘米；菜单在关闭前保持打开，每个示例以分屏打开，左侧三维、右侧图纸。**正投影图纸上按手工作图绘制阴影**：每个顶点的光线在两个投影中画到投影轴并有联系线，影点标为 Aₒ、Aᵥ，阴影由一个投影面转到另一个时以虚线画出虚影，投影轴旁标出光线方向 r″ r′；圆锥有切线和分界素线，球有分界大圆及八个点。圆柱、圆锥、球的截切点按 1、2、3… 编号。**相贯实验室支持平行透视和成角透视，三维视图中显示所有顶点的投射线。** 修正：1.3.0 的两个示例会关闭投影连线；实验室中恢复“正投影”按钮。
+
 **1.3.0** — 三类对象：*立体*、*平面图形*（正方形、长方形、三角形、五边形、六边形、八边形、圆，可*单独显示线段*）和*几何元素*（用迹点、迹线定义的点、直线和平面，“发生了什么”中显示从属条件，并有平面位置按钮）。圆在正投影中取最大直径上的 4 个点，在轴测图中取 8 个点。透视中的圆柱、圆锥和球按手工作图方法绘制：外切正方形（成角透视中随视点旋转，平行透视中保持正面）及其中线、对角线、8 个点、迹点和灭点；轮廓素线及切平面（V1、O′），K′、S′ 的作图和高度量线；球的外切立方体、大圆和切点圆。透视图纸可显示翻折平面图或辅助平面图，迹点编号并标出到 S 的距离；三点透视左侧显示侧立面。平行透视和成角透视中立体的 z 轴保持铅垂；圆柱、圆锥、球和圆不再绕自身轴线旋转。相贯实验室最多 4 个立体，可锁定并调整棱和面的方向。带二维码的链接、*示例*菜单，*高级模式*改名为*组合*。
 
 **1.2.3** — 应用默认以正投影“各面平行于投影面”打开（旧链接和已保存的场景照常打开）；**截平面**：开启时与水平投影面成30°、垂直于正立面并自左向右升高（自由平面中旋转0°即此位置，旧场景自动转换），在画面水平的轴测图中止于立体上方；**水平画面**（平面轴测、降低平面轴测、军事轴测）：水平面与画面重合，不再绘制，地平线位于画面下缘；新增意大利语、英语和中文介绍页、站点地图、`llms.txt` 和结构化数据，便于搜索引擎收录。

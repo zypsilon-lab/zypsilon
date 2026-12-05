@@ -2,6 +2,23 @@
 
 All notable changes to ZYpsilon. Dates are release dates. · [Italiano](#italiano) · [中文](#中文)
 
+## 1.3.2 — 2026-12-05
+
+### Added
+- **Intersection Lab**: vertices, edges and faces are selected **in the 3D view only** (not on the sheet), in orthogonal projections, axonometry and perspective; the selection is highlighted at the right place in the 3D view and, as an overlay, in the image.
+- **Intersection Lab**: three sliders rotate the solid about the **absolute axes of the scene** (X, Y, Z).
+- **Drawing sheet with a format**: zoom and pan (buttons + wheel/drag), as in the sheet without a format.
+
+### Changed
+- **Point letters** are always 7 pt on the sheet; the 10 pt / 7 pt button is removed. In the sheet without a format the letters scale with the zoom and are hidden when the drawing becomes too small.
+- The *Letters* and *Zoom* buttons no longer overlap in any view (letters above, zoom below).
+- The plane titles (PV, PL, PO…) are always placed outside and above the letters of the vertices, never mixed with them.
+
+### Fixed
+- Editing the coordinates of a selected vertex moves the object again; at the limit of the allowed region a message explains why the value cannot be reached.
+- Intersection Lab: the names of geometric entities (P, r, s, α, β, traces) no longer stay scattered in the 3D view when switching from an entity example to the lab.
+- Selection highlights in axonometry and perspective were invisible or misplaced when the picture plane was tilted.
+
 ## 1.3.1 — 2026-12-02
 
 ### Added
@@ -111,6 +128,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 ---
 
 ## Italiano
+**1.3.2** — **Laboratorio di compenetrazione**: vertici, spigoli e facce si selezionano **solo nella vista 3D** (in proiezioni ortogonali, assonometria e prospettiva), con l'evidenziazione nel punto giusto; tre cursori ruotano il solido attorno agli **assi assoluti della scena**. **Foglio con formato**: zoom e spostamento come nel foglio senza formato. Lettere sempre a 7 pt (tasto 10/7 eliminato), tasti *Lettere* e *Zoom* non più sovrapposti, titoli dei piani (PV, PL, PO…) sempre sopra le lettere dei vertici. Niente più lettere degli enti geometrici sparse nel 3D passando al laboratorio. Corretta la modifica delle coordinate di un vertice selezionato.
+
 **1.3.1** — Menù **Esempi per tipologia**: 67 configurazioni tratte dai libri di geometria descrittiva (proiezioni ortogonali, composizioni, sezioni, compenetrazioni, enti e figure piane, assonometria, prospettiva, ombre), misure in centimetri interi; il menù resta aperto finché non lo si chiude e ogni esempio si apre in vista divisa, 3D a sinistra e foglio a destra. **Ombre sul foglio delle proiezioni ortogonali costruite come a mano**: raggi in entrambe le proiezioni fino alla linea di terra con il richiamo, punti d'ombra Aₒ e Aᵥ, ombra virtuale tratteggiata dove l'ombra passa da un piano all'altro, direzione della luce r″ r′; cono con le tangenti e le generatrici di separazione, sfera con il cerchio di separazione e otto punti. Sezioni di cilindro, cono e sfera con i punti numerati. **Laboratorio di compenetrazione in prospettiva** centrale e accidentale, con i raggi di proiezione di tutti i vertici nella vista 3D. Corretti: linee di proiezione spente da due esempi della 1.3.0; tasto *Proiezioni ortogonali* nel laboratorio.
 
 **1.3.0** — Tre famiglie di oggetti: *Solidi*, *Figure piane* (quadrato, rettangolo, triangolo, pentagono, esagono, ottagono, cerchio, con *Isola il segmento*) ed *Enti geometrici* (punto, rette e piani definiti dalle tracce, con le condizioni di appartenenza in «Cosa succede» e i tasti di posizione del piano). Circonferenze con 4 punti sul diametro massimo in Monge e 8 punti in assonometria. Cilindro, cono e sfera in prospettiva costruiti come a mano: quadrato circoscritto (che ruota con il punto di vista nell'accidentale, frontale nella frontale) con mediane, diagonali, 8 punti, tracce e fughe; generatrici di contorno con i piani tangenti (V1, O′), costruzione di K′ e S′ e retta di misura delle altezze; sfera con cubo circoscritto, circonferenza massima e circonferenza di contatto. Foglio prospettico con pianta ribaltata o pianta pilota, tracce numerate con la distanza da PT, pannello con alzato laterale nella prospettiva a quadro inclinato. Nella frontale e nell'accidentale l'asse z del solido resta verticale; niente rotazione sul proprio asse per cilindro, cono, sfera e cerchio. Lab di compenetrazione fino a 4 solidi, con lucchetto e orientamento di spigoli e facce. Link con QR code, menu *Esempi*, *Modalità avanzata* rinominata *Composizione*.
@@ -124,6 +143,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 **1.2.0** — Nuovo *Laboratorio di compenetrazione* (due solidi, piano secante scorrevole e animabile, punti della curva in Monge e assonometria); *retta di fuga dei raggi luminosi* tratteggiata; nelle ombre si disegnano solo i raggi dei vertici che delimitano il contorno; lettere del lab che si toccano si spostano da sole e sono un po' più piccole; revisione linguistica in italiano, inglese e cinese; funzionamento offline di `index.html`; README in inglese, italiano e cinese.
 
 ## 中文
+**1.3.2** — **相贯实验室**：顶点、棱和面仅在三维视图中选取（正投影、轴测图和透视中均可），高亮显示位置正确；三个滑块可绕场景的**绝对坐标轴**旋转立体。**带幅面的图纸**：可缩放和平移，与无幅面图纸相同。字母在图纸上固定为 7 pt（取消 10/7 按钮），“字母”与“缩放”按钮不再重叠，投影面标题（PV、PL、PO……）始终位于顶点字母上方。修复了修改所选顶点坐标无效的问题。
+
 **1.3.1** — **按类型分组的“示例”菜单**：取自画法几何教材的 67 个场景（正投影、立体组合、截切、相贯、几何元素与平面图形、轴测图、透视、阴影），尺寸均为整厘米；菜单在关闭前保持打开，每个示例以分屏打开，左侧三维、右侧图纸。**正投影图纸上按手工作图绘制阴影**：每个顶点的光线在两个投影中画到投影轴并有联系线，影点标为 Aₒ、Aᵥ，阴影由一个投影面转到另一个时以虚线画出虚影，投影轴旁标出光线方向 r″ r′；圆锥有切线和分界素线，球有分界大圆及八个点。圆柱、圆锥、球的截切点按 1、2、3… 编号。**相贯实验室支持平行透视和成角透视，三维视图中显示所有顶点的投射线。** 修正：1.3.0 的两个示例会关闭投影连线；实验室中恢复“正投影”按钮。
 
 **1.3.0** — 三类对象：*立体*、*平面图形*（正方形、长方形、三角形、五边形、六边形、八边形、圆，可*单独显示线段*）和*几何元素*（用迹点、迹线定义的点、直线和平面，“发生了什么”中显示从属条件，并有平面位置按钮）。圆在正投影中取最大直径上的 4 个点，在轴测图中取 8 个点。透视中的圆柱、圆锥和球按手工作图方法绘制：外切正方形（成角透视中随视点旋转，平行透视中保持正面）及其中线、对角线、8 个点、迹点和灭点；轮廓素线及切平面（V1、O′），K′、S′ 的作图和高度量线；球的外切立方体、大圆和切点圆。透视图纸可显示翻折平面图或辅助平面图，迹点编号并标出到 S 的距离；三点透视左侧显示侧立面。平行透视和成角透视中立体的 z 轴保持铅垂；圆柱、圆锥、球和圆不再绕自身轴线旋转。相贯实验室最多 4 个立体，可锁定并调整棱和面的方向。带二维码的链接、*示例*菜单，*高级模式*改名为*组合*。

@@ -216,6 +216,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ray);outline-of
 #imgpane canvas{display:block;flex:1 1 0;min-height:0;width:100%;height:0}
 #shzoom{position:absolute;right:12px;bottom:12px;height:34px;display:flex;background:#fff;border:1px solid var(--rule);border-radius:7px;overflow:hidden;box-shadow:0 1px 2px rgba(20,22,28,.08);z-index:3}
 #shzoom[hidden]{display:none}
+#seqbox{position:absolute;left:12px;bottom:60px;z-index:4;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:13px var(--font-ui)}
+#seqbox[hidden],#seqpanel[hidden],#seqbtn[hidden]{display:none}
+#seqbtn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;background:#fff;border:1px solid var(--rule);border-radius:7px;color:var(--ink);font:500 13px var(--font-ui);cursor:pointer;box-shadow:0 1px 2px rgba(20,22,28,.08)}
+#seqbtn:hover{background:#f1f2f5}
+#seqpanel{background:#fff;border:1px solid var(--rule);border-radius:9px;padding:9px 11px;box-shadow:0 2px 8px rgba(20,22,28,.14);display:flex;flex-direction:column;gap:8px;width:min(420px,100%)}
+#seqpanel .cap{display:flex;flex-direction:column;gap:2px;line-height:1.4}
+#seqpanel .cap b{color:#0a6cff;font-weight:600}
+#seqpanel .cap .tx{color:var(--muted);font-size:12.5px}
+#seqpanel .ct{display:flex;align-items:center;gap:6px}
+#seqpanel .ct button{appearance:none;min-width:32px;height:30px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font:500 13px var(--font-ui);cursor:pointer}
+#seqpanel .ct button:hover:not(:disabled){background:#f1f2f5}
+#seqpanel .ct button:disabled{opacity:.4;cursor:default}
+#seqpanel .slw{flex:1;min-width:60px;display:flex;flex-direction:column;gap:1px}
+#seqpanel .sl{width:100%;margin:0;accent-color:#0a6cff}
+#seqpanel .tk{position:relative;height:8px}
+#seqpanel .tk i{position:absolute;top:1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#c3c8d4;cursor:pointer}
+#seqpanel .tk i.on{background:#0a6cff}
+#seqpanel .of{white-space:nowrap;color:var(--muted);font-size:12.5px;min-width:76px;text-align:right}
 #shzoom button{appearance:none;border:0;border-left:1px solid var(--rule);background:#fff;color:var(--ink);font:500 13px var(--font-ui);min-width:34px;padding:0 10px;cursor:pointer}
 #shzoom button:first-child{border-left:0}
 #shzoom button:hover{background:#f1f2f5}
@@ -761,6 +779,7 @@ body.cat-nosol #colbtn{display:none!important}
       <div class="switches">
         <label class="switch"><input type="checkbox" id="adv" role="switch"><span><b data-i18n="advT">Composizione</b><small data-i18n="advS">Sblocca orientamento, scala, direzione dei raggi e punto di vista, e aggiunge trimetrica, cavaliera ridotta, planometrica ribassata e militare. Con l'interruttore spento restano le assonometrie classiche.</small></span></label>
         <div id="adv-box" hidden>
+          <div id="base-box" style="margin-bottom:14px"><div class="cap" data-i18n="baseCap">Base del solido sul piano</div><div class="chips" id="base-chips"></div><p class="note" id="base-note"></p></div>
           <div id="tilt-box" style="margin-bottom:14px"><div class="cap" data-i18n="tiltCap">Cosa si inclina</div><div class="chips" id="tilt-chips"></div><p class="note" id="tilt-note"></p></div>
           <div id="sliders-obj"></div>
           <div id="sec-obl"><div class="cap" id="h-obl" data-i18n="hObl">Quadro e direzione dei raggi</div>
@@ -780,7 +799,7 @@ body.cat-nosol #colbtn{display:none!important}
       <h2 id="h-show" data-i18n="hShow">Mostra</h2>
       <div class="checks" id="checks"></div>
     </section>
-    <footer id="foot"><a class="resetbtn" id="donate" href="#" target="_blank" rel="noopener" hidden data-i18n="donate">♥ Sostieni il progetto</a><div class="frow"><a class="site" href="https://www.zypsilon.com" target="_blank" rel="noopener">www.zypsilon.com</a></div><div class="frow"><a class="site" href="https://github.com/zypsilon-lab/zypsilon" target="_blank" rel="noopener">github.com/zypsilon-lab/zypsilon</a></div><div class="frow"><a class="site" href="mailto:info@zypsilon.com">info@zypsilon.com</a></div><div class="frow"><button type="button" class="site" id="pol-link" data-i18n="polLink">Informazioni d'uso e privacy</button></div><div class="frow"><button type="button" class="site" id="ck-link" data-i18n="ckLink">Cookie e consenso</button></div><div id="legal"><span id="ver">ZYpsilon v1.3.2</span><span>© 2026 ZYpsilon</span><a class="site" href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a></div></footer>
+    <footer id="foot"><a class="resetbtn" id="donate" href="#" target="_blank" rel="noopener" hidden data-i18n="donate">♥ Sostieni il progetto</a><div class="frow"><a class="site" href="https://www.zypsilon.com" target="_blank" rel="noopener">www.zypsilon.com</a></div><div class="frow"><a class="site" href="https://github.com/zypsilon-lab/zypsilon" target="_blank" rel="noopener">github.com/zypsilon-lab/zypsilon</a></div><div class="frow"><a class="site" href="mailto:info@zypsilon.com">info@zypsilon.com</a></div><div class="frow"><button type="button" class="site" id="pol-link" data-i18n="polLink">Informazioni d'uso e privacy</button></div><div class="frow"><button type="button" class="site" id="ck-link" data-i18n="ckLink">Cookie e consenso</button></div><div id="legal"><span id="ver">ZYpsilon v1.3.3</span><span>© 2026 ZYpsilon</span><a class="site" href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a></div></footer>
   </aside>
   <div id="policy" role="dialog" aria-modal="true" aria-labelledby="pol-title" hidden>
   <div class="pol-bar"><button type="button" class="resetbtn" id="pol-back">← <span data-i18n="polBack">Torna al software</span></button><div id="pol-langs" role="group"></div></div>
@@ -950,7 +969,7 @@ it:{
  undoT:`Annulla (Ctrl+Z)`,redoT:`Ripeti (Ctrl+Maiusc+Z)`,reset2Title:`Ripristina le condizioni di partenza del preset selezionato`,reset2Aria:`Ripristina condizioni di partenza`,
  shotTitle:`Scarica l'immagine della vista (PNG, solo i livelli attivi in "Mostra")`,shotAria:`Scarica l'immagine`,
  donate:`♥ Sostieni il progetto`,'dn.t':`Ti è stato utile? ZYpsilon è gratuito e senza pubblicità: se vuoi, puoi sostenerlo con una donazione libera.`,'dn.later':`Più tardi`,'dn.never':`Non mostrare più`,advAvail:`Disponibile in modalità Composizione`,
- tiltCap:`Cosa si inclina`,tiltSolid:`Il solido`,tiltQuadro:`Il quadro`,
+ baseCap:`Base del solido sul piano`,baseNote:`Il solido ruota di 90° e appoggia la base sul piano scelto; la costruzione sul foglio resta attiva finché non lo muovi a mano.`, tiltCap:`Cosa si inclina`,tiltSolid:`Il solido`,tiltQuadro:`Il quadro`,
  tnQ:`Il solido resta in piedi, fermo: ruotano il quadro, i raggi e l'immagine. Il disegno risultante è identico.`,
  tnS:`Il quadro resta verticale e fermo: il solido ruota. Il disegno risultante è identico a quello con il quadro inclinato.`,
  qV:`Quadro verticale`,qH:`Quadro orizzontale`,monOpen:`Piani chiusi`,monFlat:`Sul foglio`,
@@ -1068,7 +1087,7 @@ en:{
  undoT:`Undo (Ctrl+Z)`,redoT:`Redo (Ctrl+Shift+Z)`,reset2Title:`Restore the starting conditions of the selected preset`,reset2Aria:`Restore starting conditions`,
  shotTitle:`Download the image of the view (PNG, only the layers active in "Show")`,shotAria:`Download the image`,
  donate:`♥ Support the project`,'dn.t':`Did you find this useful? ZYpsilon is free and ad-free: if you like, you can support it with a donation of any amount.`,'dn.later':`Later`,'dn.never':`Don't show again`,advAvail:`Available in Composition mode`,
- tiltCap:`What tilts`,tiltSolid:`The solid`,tiltQuadro:`The plane`,
+ baseCap:`Base of the solid on the plane`,baseNote:`The solid turns by 90° and rests its base on the chosen plane; the construction on the sheet stays on until you move the solid by hand.`, tiltCap:`What tilts`,tiltSolid:`The solid`,tiltQuadro:`The plane`,
  tnQ:`The solid stays upright and still: the plane, the rays and the image rotate. The resulting drawing is identical.`,
  tnS:`The plane stays vertical and still: the solid rotates. The resulting drawing is identical to the one with a tilted plane.`,
  qV:`Vertical plane`,qH:`Horizontal plane`,monOpen:`Planes closed`,monFlat:`On the sheet`,
@@ -1186,7 +1205,7 @@ zh:{
  undoT:`撤销 (Ctrl+Z)`,redoT:`重做 (Ctrl+Shift+Z)`,reset2Title:`恢复所选预设的初始状态`,reset2Aria:`恢复初始状态`,
  shotTitle:`下载当前视图图片（PNG，仅包含“显示”中已启用的图层）`,shotAria:`下载图片`,
  donate:`♥ 支持本项目`,'dn.t':`觉得有用吗？ZYpsilon 免费且无广告，如果愿意，欢迎自愿捐助。`,'dn.later':`稍后`,'dn.never':`不再提示`,advAvail:`组合模式可用`,
- tiltCap:`倾斜对象`,tiltSolid:`立体`,tiltQuadro:`投影面`,
+ baseCap:`立体底面所在的平面`,baseNote:`立体旋转90°，底面落在所选平面上；手动移动立体前，图纸上的作图步骤保持开启。`, tiltCap:`倾斜对象`,tiltSolid:`立体`,tiltQuadro:`投影面`,
  tnQ:`立体保持直立不动：投影面、投射线和图像随之旋转。得到的图形完全相同。`,
  tnS:`投影面保持竖直不动：立体旋转。得到的图形与倾斜投影面时完全相同。`,
  qV:`竖直投影面`,qH:`水平投影面`,monOpen:`投影面闭合`,monFlat:`摊平为图纸`,
@@ -1275,7 +1294,12 @@ Object.assign(TR.it,{
  'lab.fmt':`Foglio`,'lab.fmtT':`Formato del foglio`,'lab.fmtH':`Orizzontale`,'lab.fmtV':`Verticale`,'lab.fmtNo':`Nessun foglio`,
  'lab.fmtNote':`La tavola, in scala 1:1 con la squadratura, compare nello spazio quando ribalti i piani. Tutte le misure sono in centimetri.`,
  'lab.fmtFit':`il disegno supera la squadratura: scegli un formato più grande`,
- 'sh.lay':`Adatta`,'sh.big':`Le misure sono troppo grandi per questo foglio: per entrare andrebbero ridotte a 1:{n}{h}.`,'sh.half':` (dimezzate)`,'sh.bigA':` Oppure scegli un foglio più grande ({a}).`,'sh.cons':`Parte della costruzione (ribaltamento, orizzonte, punti di fuga) esce dalla squadratura: avvicina le distanze o premi Adatta.`,'sh.consP':`Il disegno completo (punto di vista, punti di fuga, tracce e pianta) non entra nella squadratura: riduci la distanza D, avvicina il solido al quadro o riduci le misure.`,'sh.pos':`Il disegno esce dalla squadratura: premi Adatta per centrarlo.`,'sh.sm':`Il disegno occupa poco foglio: le misure potrebbero essere ingrandite a {n}:1{h}.`,'sh.dbl':` (raddoppiate)`,'sh.smA':` Oppure scegli un foglio più piccolo ({a}).`,'dl.png':`Immagine (PNG)`,'dl.pdf':`PDF`,'sh.hl':`LO`,'sh.layT':`Dispone il disegno nel foglio nel modo migliore: nei quadranti PV, PO e PL (proiezioni ortogonali) oppure al centro del quadro (assonometria e prospettiva)`,'sh.layNeed':`Scegli prima il formato del foglio`,
+ 'sh.lay':`Adatta`,
+ 'seq.btn':`Sequenza di disegno`,'seq.of':`Passo {a} di {b}`,'seq.prev':`Indietro`,'seq.next':`Avanti`,'seq.play':`Riproduci`,'seq.pause':`Pausa`,'seq.x':`Chiudi la sequenza`,
+ 'seq.b1t':`Assi e linea di terra`,'seq.b1':`Si tracciano gli assi di riferimento e la linea di terra.`,'seq.b2t':`Base in pianta (PO)`,'seq.b2':`Si disegna la base sul piano orizzontale: la pianta.`,'seq.b3t':`Prospetto (PV)`,'seq.b3':`Linee di richiamo verticali dalla pianta e quote del solido: si costruisce il prospetto.`,'seq.b4t':`Vista laterale (PL)`,'seq.b4':`Linee di richiamo orizzontali dal prospetto e profondità riportate dalla pianta: si costruisce la vista laterale.`,
+ 'seq.i1t':`Assi e traccia del piano ausiliario`,'seq.i1':`Si tracciano gli assi e la traccia del piano proiettante che contiene la base.`,'seq.i2t':`Ribaltamento del piano`,'seq.i2':`Il piano si ribalta sul piano di proiezione: vera forma della base.`,'seq.i3t':`Archi di ribaltamento`,'seq.i3':`Archi con centro nel punto d'incontro delle tracce: riportano le misure dal piano ribaltato sulla stessa traccia non ribaltata.`,'seq.i4t':`Pianta (PO)`,'seq.i4':`Dalle misure riportate sulle tracce si ottengono le proiezioni dei punti: prima la pianta.`,'seq.i5t':`Prospetto (PV)`,'seq.i5':`Con le linee di richiamo dalla pianta e le quote riportate sulla traccia si costruisce il prospetto.`,'seq.i6t':`Vista laterale (PL)`,'seq.i6':`Con le linee di richiamo dal prospetto e le profondità della pianta si costruisce la vista laterale.`,'seq.a1t':`Figura piana in vera forma`,'seq.a1':`Si disegna la base del solido in vera forma, sotto l'asse orizzontale e a sinistra dell'asse verticale passanti per l'origine O.`,'seq.a2t':`Assi assonometrici`,'seq.a2':`Si tracciano gli assi x, y, z dell'assonometria con la loro inclinazione, e l'asse orizzontale e quello verticale di riferimento.`,'seq.a8t':`Misure sull'asse orizzontale`,'seq.a8':`Dai vertici della figura si tracciano le perpendicolari all'asse orizzontale: si leggono le distanze dall'asse verticale.`,'seq.a9t':`Misure sull'asse verticale`,'seq.a9':`Dai vertici si tracciano le perpendicolari all'asse verticale: si leggono le distanze dall'asse orizzontale.`,'seq.a7t':`Archi di riporto`,'seq.a7':`Archi di centro O portano sugli assi assonometrici della base le misure dell'asse verticale e quelle dell'asse orizzontale.`,'seq.a3t':`Base in assonometria`,'seq.a3':`Dai punti sugli assi si conducono le parallele agli assi: si ottengono i vertici della base.`,'seq.a4t':`Spigoli verticali`,'seq.a4':`Dai vertici della base si conducono le parallele al terzo asse, perpendicolare alla base, e si riporta l'altezza.`,'seq.a4pt':`Vertice del solido`,'seq.a4p':`Si individua il vertice (altezza sul terzo asse, perpendicolare alla base) e lo si congiunge ai vertici della base.`,'seq.a5t':`Faccia superiore`,'seq.a5':`Si chiude il solido con la faccia opposta alla base: spigoli paralleli a quelli della base.`,'seq.a6t':`Visibilità e campitura`,'seq.a6':`Gli spigoli nascosti si tratteggiano e le facce visibili si campiscono.`,'seq.tf':`Vera forma`,'seq.c5yt':`Altezza sull'asse y`,'seq.c5y':`Sull'asse y, perpendicolare alla base, si riporta la misura dell'altezza del solido.`,'seq.c5zt':`Altezza sull'asse z`,'seq.c5z':`Sull'asse z, perpendicolare alla base, si riporta la misura dell'altezza del solido.`,'seq.c1pt':`Figura in vera forma tra gli assi`,'seq.c1p':`Il piano orizzontale è in vera forma: si disegna la base direttamente nella sua posizione, tra gli assi x e y.`,'seq.c1ft':`Figura in vera forma tra gli assi`,'seq.c1f':`Il piano frontale è in vera forma: si disegna la base direttamente nella sua posizione, tra gli assi x e z.`,'seq.c2t':`Spigoli perpendicolari alla base`,'seq.c2':`Dai vertici della base si conducono le parallele all'asse, fino alla misura riportata sull'asse.`,'seq.c2pt':`Vertice del solido`,'seq.c2p':`Dal punto riportato sull'asse si individua il vertice e lo si congiunge ai vertici della base.`,'seq.pr1t':`Linea di terra e linea d'orizzonte`,'seq.pr1':`Si traccia la linea di terra LT e, al di sopra, la linea d'orizzonte LO a distanza pari all'altezza del punto di vista; sulla LO sta il punto principale.`,'seq.pr2t':`Punto di vista ribaltato`,'seq.pr2':`Il punto di vista O si ribalta sul quadro: sta sulla verticale del punto principale, a distanza dal punto principale pari alla distanza dal quadro.`,'seq.pr3t':`Pianta ribaltata`,'seq.pr3':`Si disegna la pianta del solido ribaltata sul quadro intorno alla linea di terra: ciò che sta dietro il quadro va sotto la LT.`,'seq.pr4t':`Visuali e punti di fuga`,'seq.pr4':`Dal punto di vista ribaltato si conducono le parallele ai lati della pianta: incontrano la linea d'orizzonte nei punti di fuga.`,'seq.pr5t':`Tracce dei lati`,'seq.pr5':`Si prolungano i lati della pianta fino alla linea di terra: si ottengono le tracce T dei lati sul quadro.`,'seq.pr6t':`Altezze sulle tracce`,'seq.pr6':`Dalle tracce si riportano in verticale le altezze vere degli spigoli.`,'seq.pr7t':`Rette di fuga`,'seq.pr7':`Ogni traccia si unisce al punto di fuga del suo lato: le rette ottenute sono le immagini dei lati.`,'seq.pr8t':`Immagine del solido`,'seq.pr8':`Le intersezioni delle rette danno i vertici: si disegnano gli spigoli del solido.`,'seq.g2t':`Pianta`,'seq.g2':`Si disegna la circonferenza massima orizzontale: centro C′ e raggio r. La pianta della sfera è un cerchio di raggio r.`,'seq.g3t':`Linee di richiamo`,'seq.g3':`Dalla pianta si conducono le linee di richiamo verticali verso il prospetto.`,'seq.g4t':`Prospetto`,'seq.g4':`Il centro C″ sta sulla verticale di C′, alla quota del centro della sfera: si traccia il cerchio di raggio r.`,'seq.g5t':`Richiami e archi`,'seq.g5':`Dal prospetto si conducono i richiami orizzontali; le profondità della pianta si riportano sul piano laterale con gli archi di centro nell'origine degli assi.`,'seq.g6t':`Vista laterale`,'seq.g6':`Con i richiami e le profondità si traccia il cerchio di raggio r: la sfera ha le tre proiezioni uguali.`,'seq.q1t':`Assi assonometrici`,'seq.q1':`Si tracciano gli assi x, y, z con le loro inclinazioni; il centro C della sfera si riporta rispetto all'origine.`,'seq.q2t':`Diametri`,'seq.q2':`Per il centro C si tracciano i due diametri del contorno: sono le immagini di due diametri della sfera perpendicolari ai raggi proiettanti, e sono le mediane del quadrato circoscritto. Lunghezza e inclinazione sono indicate sotto.`,'seq.q3t':`Quadrato circoscritto`,'seq.q3':`Per gli estremi dei diametri si conducono le parallele all'altro diametro: quadrato circoscritto (parallelogramma in assonometria obliqua), con i lati tangenti alla sfera.`,'seq.q4t':`Punti di tangenza`,'seq.q4':`Gli estremi dei diametri sono i quattro punti in cui il contorno tocca i lati del quadrato.`,'seq.q5t':`Contorno della sfera`,'seq.q5':`Si traccia la curva tangente ai lati nei quattro punti: circonferenza in assonometria ortogonale, ellisse in quella obliqua.`,'seq.ps3t':`Pianta e profilo`,'seq.ps3':`Si disegnano pianta e profilo (a sinistra). Nel profilo la sfera è un cerchio di raggio r: l'equatore e due paralleli sono tagliati da piani orizzontali a quote note; la semicorda in ogni piano è il raggio ρ della sezione. In pianta le sezioni sono cerchi concentrici di raggio ρ, ciascuno in un quadrato con lati paralleli e perpendicolari al quadro, con mediane, diagonali e otto punti.`,'seq.ps6t':`Quote dal profilo`,'seq.ps6':`Le quote dei tre piani si leggono sul profilo e si riportano in verticale sulle tracce, dalla linea di terra.`,'seq.ps7t':`Quadrati, otto punti ed ellissi`,'seq.ps7':`Ogni traccia si unisce a P (lati e mediane perpendicolari al quadro) o a D e D′ (diagonali); i lati paralleli al quadro restano orizzontali. Si ottengono i quadrati, gli otto punti e le ellissi dei tre piani.`,'seq.ps8t':`Contorno come inviluppo`,'seq.ps8':`Il contorno della sfera è la curva tangente a tutte le ellissi. Coincide con la sezione del cono visuale tangente alla sfera con vertice in O.`,'seq.ps9t':`Immagine della sfera`,'seq.ps9':`Si ripassa il contorno; le ellissi e le linee di costruzione restano leggere.`,'seq.n2t':`Piano meridiano ribaltato`,'seq.n2':`Si considera il piano che contiene i raggi proiettanti e la perpendicolare al quadro per il centro C: la sua traccia sul quadro è l'asse a. Ribaltato sul quadro, la sfera vi appare come cerchio di centro C e raggio r. La direzione dei raggi D∞ è inclinata di θ sulla perpendicolare al quadro e si ricava dal triangolo rettangolo a destra: un cateto è 1 (unità sulla perpendicolare al quadro), l'altro è k, il coefficiente di riduzione dell'asse perpendicolare al quadro, cioè quanto si sposta la sua immagine. L'ipotenusa è D∞, con tg θ = k.`,'seq.n3t':`Vertici del contorno`,'seq.n3':`Le tangenti al cerchio parallele a D∞ toccano in T e incontrano la traccia del quadro in (T)′. Riportando (T)′ con una parallela alla perpendicolare all'asse si ottiene T′ sull'asse a: è un vertice dell'ellisse di contorno.`,'seq.n4t':`Centri dei paralleli`,'seq.n4':`Sul diametro perpendicolare al quadro si prendono alcuni punti 1, 2, 3, 4. Per ciascuno la parallela a D∞ incontra la traccia del quadro: riportata sull'asse a dà il centro 1′, 2′, 3′, 4′ del parallelo.`,'seq.n5t':`Cerchi dei paralleli`,'seq.n5':`I paralleli stanno in piani paralleli al quadro, quindi si disegnano in vera forma: cerchi di centro 1′, 2′, 3′, 4′ e raggio uguale a metà della corda della sfera in quel punto.`,'seq.n6t':`Contorno apparente`,'seq.n6':`L'ellisse di contorno passa per i vertici T′ ed è tangente a tutti i cerchi dei paralleli.`,'seq.n7t':`Disegno finale`,'seq.n7':`Si ripassa il contorno in tratto marcato; i cerchi dei paralleli e le linee di costruzione restano leggeri.`,'seq.ps4t':`Punto principale e punti di distanza`,'seq.ps4':`Dal punto di vista ribaltato si conducono le parallele alle direzioni della pianta: la perpendicolare al quadro dà il punto principale P, le diagonali a 45° i punti di distanza D e D′ sulla linea d'orizzonte.`,'seq.ps5t':`Tracce`,'seq.ps5':`Si prolungano fino alla linea di terra i lati e le mediane perpendicolari al quadro e le diagonali dei quadrati: si ottengono le loro tracce.`,'seq.tfq':`quadro (di taglio)`,'seq.tfg':`terreno`,
+ 'seq.s1t':`Figura intera`,'seq.s1':`La base parallela al piano di riferimento e le proiezioni del solido intero.`,'seq.s2t':`Tracce del piano di taglio`,'seq.s2':`Si inseriscono le tracce del piano secante.`,'seq.s3t':`Punti sugli spigoli`,'seq.s3':`Si individuano i punti in cui il piano taglia gli spigoli e li si proietta sui piani.`,'seq.s4t':`Vera forma della sezione`,'seq.s4':`Ribaltamento del piano secante: la sezione in vera forma.`,
+'sh.big':`Le misure sono troppo grandi per questo foglio: per entrare andrebbero ridotte a 1:{n}{h}.`,'sh.half':` (dimezzate)`,'sh.bigA':` Oppure scegli un foglio più grande ({a}).`,'sh.cons':`Parte della costruzione (ribaltamento, orizzonte, punti di fuga) esce dalla squadratura: avvicina le distanze o premi Adatta.`,'sh.consP':`Il disegno completo (punto di vista, punti di fuga, tracce e pianta) non entra nella squadratura: riduci la distanza D, avvicina il solido al quadro o riduci le misure.`,'sh.pos':`Il disegno esce dalla squadratura: premi Adatta per centrarlo.`,'sh.sm':`Il disegno occupa poco foglio: le misure potrebbero essere ingrandite a {n}:1{h}.`,'sh.dbl':` (raddoppiate)`,'sh.smA':` Oppure scegli un foglio più piccolo ({a}).`,'dl.png':`Immagine (PNG)`,'dl.pdf':`PDF`,'sh.hl':`LO`,'sh.layT':`Dispone il disegno nel foglio nel modo migliore: nei quadranti PV, PO e PL (proiezioni ortogonali) oppure al centro del quadro (assonometria e prospettiva)`,'sh.layNeed':`Scegli prima il formato del foglio`,
  'lab.edge':`Spigolo (punto medio)`,'lab.face':`Faccia (centro)`,'ck.pts':`Mostra i punti di selezione di spigoli e facce`,'lab.ptsN':`Clicca un vertice, il punto medio di uno spigolo (verde) o il centro di una faccia (arancio) per leggerne e cambiarne le distanze dai piani.`,
  'lab.alE':`Orienta lo spigolo:`,'lab.alF':`Orienta la faccia:`,'lab.alEp':`Spigolo parallelo al {p}`,'lab.alEq':`Spigolo perpendicolare al {p}`,'lab.alFp':`Faccia parallela al {p}`,'lab.alFq':`Faccia perpendicolare al {p}`,
  'lab.alNo':`Non è possibile con le rotazioni di questo solido.`,'lab.posLim':`Posizione raggiunta solo in parte: i solidi non possono uscire dallo spazio di lavoro. Con il lucchetto chiuso si muovono insieme: aprilo per muovere un solo solido.`,'lab.alAx':`Ho cambiato anche l'asse del solido.`,
@@ -1302,7 +1326,12 @@ Object.assign(TR.en,{
  'lab.fmt':`Sheet`,'lab.fmtT':`Sheet format`,'lab.fmtH':`Landscape`,'lab.fmtV':`Portrait`,'lab.fmtNo':`No sheet`,
  'lab.fmtNote':`The drawing sheet, at scale 1:1 with its border, appears in space when you fold the planes. All measures are in centimetres.`,
  'lab.fmtFit':`the drawing exceeds the border: choose a larger format`,
- 'sh.lay':`Fit`,'sh.big':`The measures are too large for this sheet: to fit they would need to be reduced to 1:{n}{h}.`,'sh.half':` (halved)`,'sh.bigA':` Or choose a larger sheet ({a}).`,'sh.cons':`Part of the construction (folding, horizon, vanishing points) falls outside the border: reduce the distances or press Fit.`,'sh.consP':`The complete drawing (viewpoint, vanishing points, traces and plan) does not fit inside the border: reduce the distance D, move the solid closer to the picture plane or reduce the measures.`,'sh.pos':`The drawing runs outside the border: press Fit to centre it.`,'sh.sm':`The drawing fills little of the sheet: the measures could be enlarged to {n}:1{h}.`,'sh.dbl':` (doubled)`,'sh.smA':` Or choose a smaller sheet ({a}).`,'dl.png':`Image (PNG)`,'dl.pdf':`PDF`,'sh.hl':`HL`,'sh.layT':`Arranges the drawing on the sheet in the best way: in the VP, HP and LP quadrants (orthogonal projections) or centred on the picture plane (axonometry and perspective)`,'sh.layNeed':`Choose the sheet format first`,
+ 'sh.lay':`Fit`,
+ 'seq.btn':`Drawing sequence`,'seq.of':`Step {a} of {b}`,'seq.prev':`Back`,'seq.next':`Next`,'seq.play':`Play`,'seq.pause':`Pause`,'seq.x':`Close the sequence`,
+ 'seq.b1t':`Axes and ground line`,'seq.b1':`Draw the reference axes and the ground line.`,'seq.b2t':`Base in plan (HP)`,'seq.b2':`Draw the base on the horizontal plane: the plan.`,'seq.b3t':`Elevation (VP)`,'seq.b3':`Vertical projection lines from the plan and the heights of the solid: build the elevation.`,'seq.b4t':`Side view (PP)`,'seq.b4':`Horizontal projection lines from the elevation and depths carried over from the plan: build the side view.`,
+ 'seq.i1t':`Axes and trace of the auxiliary plane`,'seq.i1':`Draw the axes and the trace of the projecting plane that contains the base.`,'seq.i2t':`Folding the plane`,'seq.i2':`The plane is folded onto the projection plane: true shape of the base.`,'seq.i3t':`Folding arcs`,'seq.i3':`Arcs centred where the traces meet carry the measures from the folded plane onto the same, unfolded trace.`,'seq.i4t':`Plan (HP)`,'seq.i4':`The measures carried onto the traces give the projections of the points: the plan first.`,'seq.i5t':`Elevation (VP)`,'seq.i5':`Projection lines from the plan and the heights carried onto the trace: build the elevation.`,'seq.i6t':`Side view (PP)`,'seq.i6':`Projection lines from the elevation and the depths of the plan: build the side view.`,'seq.a1t':`Plane figure in true shape`,'seq.a1':`Draw the base of the solid in true shape, below the horizontal axis and beside the vertical axis through the origin O.`,'seq.a2t':`Axonometric axes`,'seq.a2':`Draw the x, y, z axes of the axonometry with their inclination, and the horizontal and vertical reference axes.`,'seq.a8t':`Measures on the horizontal axis`,'seq.a8':`From the vertices of the figure draw the perpendiculars to the horizontal axis: they give the distances from the vertical axis.`,'seq.a9t':`Measures on the vertical axis`,'seq.a9':`From the vertices draw the perpendiculars to the vertical axis: they give the distances from the horizontal axis.`,'seq.a7t':`Carrying arcs`,'seq.a7':`Arcs centred at O carry the measures of the vertical and of the horizontal axis onto the axonometric axes of the base.`,'seq.a3t':`Base in axonometry`,'seq.a3':`From the points on the axes draw the parallels to the axes: they give the vertices of the base.`,'seq.a4t':`Vertical edges`,'seq.a4':`From the vertices of the base draw the parallels to the z axis and carry the height.`,'seq.a4pt':`Apex of the solid`,'seq.a4p':`Find the apex (height on the z axis) and join it to the vertices of the base.`,'seq.a5t':`Top face`,'seq.a5':`Close the solid with the face opposite the base: edges parallel to those of the base.`,'seq.a6t':`Visibility and shading`,'seq.a6':`Hidden edges are dashed and the visible faces are filled.`,'seq.tf':`True shape`,'seq.c5yt':`Height on the y axis`,'seq.c5y':`On the y axis, perpendicular to the base, carry the height of the solid.`,'seq.c5zt':`Height on the z axis`,'seq.c5z':`On the z axis, perpendicular to the base, carry the height of the solid.`,'seq.c1pt':`True-shape figure between the axes`,'seq.c1p':`The horizontal plane is in true shape: draw the base directly in its position, between the x and y axes.`,'seq.c1ft':`True-shape figure between the axes`,'seq.c1f':`The frontal plane is in true shape: draw the base directly in its position, between the x and z axes.`,'seq.c2t':`Edges perpendicular to the base`,'seq.c2':`From the vertices of the base draw the parallels to the axis perpendicular to the base and carry the measure.`,'seq.c2pt':`Apex of the solid`,'seq.c2p':`Find the apex on the axis perpendicular to the base and join it to the vertices of the base.`,'seq.pr1t':`Ground line and horizon line`,'seq.pr1':`Draw the ground line GL and, above it, the horizon line HL at the height of the eye; the principal point lies on the HL.`,'seq.pr2t':`Folded-down viewpoint`,'seq.pr2':`The viewpoint O is folded onto the picture plane: it lies on the vertical through the principal point, at a distance from it equal to the distance from the plane.`,'seq.pr3t':`Folded plan`,'seq.pr3':`Draw the plan of the solid folded onto the picture plane about the ground line: what lies behind the plane goes below the GL.`,'seq.pr4t':`Visual rays and vanishing points`,'seq.pr4':`From the folded viewpoint draw the parallels to the sides of the plan: they meet the horizon line in the vanishing points.`,'seq.pr5t':`Traces of the sides`,'seq.pr5':`Extend the sides of the plan to the ground line: the points found are the traces T of the sides on the plane.`,'seq.pr6t':`Heights on the traces`,'seq.pr6':`From the traces carry up the true heights of the edges.`,'seq.pr7t':`Vanishing lines`,'seq.pr7':`Join each trace to the vanishing point of its side: these lines are the images of the sides.`,'seq.pr8t':`Image of the solid`,'seq.pr8':`The intersections of the lines give the vertices: draw the edges of the solid.`,'seq.g2t':`Plan`,'seq.g2':`Draw the horizontal great circle: centre C′ and radius r. The plan of the sphere is a circle of radius r.`,'seq.g3t':`Projection lines`,'seq.g3':`From the plan draw the vertical projection lines towards the front view.`,'seq.g4t':`Front view`,'seq.g4':`The centre C″ lies above C′ at the height of the sphere's centre: draw the circle of radius r.`,'seq.g5t':`Projection lines and arcs`,'seq.g5':`From the front view draw the horizontal projection lines; the depths of the plan are carried to the side plane with arcs centred on the axes origin.`,'seq.g6t':`Side view`,'seq.g6':`With the projection lines and the depths draw the circle of radius r: the three projections of a sphere are equal.`,'seq.q1t':`Axonometric axes`,'seq.q1':`Draw the x, y, z axes with their inclinations; the centre C of the sphere is placed with respect to the origin.`,'seq.q2t':`Diameters`,'seq.q2':`Through the centre C draw the two diameters of the outline: they are the images of two diameters of the sphere perpendicular to the projecting rays, and the medians of the circumscribed square. Length and inclination are given below.`,'seq.q3t':`Circumscribed square`,'seq.q3':`Through the ends of the diameters draw the parallels to the other diameter: the circumscribed square (a parallelogram in oblique axonometry), whose sides are tangent to the sphere.`,'seq.q4t':`Points of tangency`,'seq.q4':`The ends of the diameters are the four points where the outline touches the sides of the square.`,'seq.q5t':`Outline of the sphere`,'seq.q5':`Draw the curve tangent to the sides at the four points: a circle in orthogonal axonometry, an ellipse in oblique axonometry.`,'seq.ps3t':`Plan and profile`,'seq.ps3':`Draw plan and profile (on the left). In the profile the sphere is a circle of radius r: the equator and two parallels are cut by horizontal planes at known heights; the half-chord in each plane is the radius ρ of the section. In plan the sections are concentric circles of radius ρ, each in a square with sides parallel and perpendicular to the picture plane, with medians, diagonals and eight points.`,'seq.ps6t':`Heights from the profile`,'seq.ps6':`The heights of the three planes are read on the profile and carried up on the traces from the ground line.`,'seq.ps7t':`Squares, eight points and ellipses`,'seq.ps7':`Join each trace to P (sides and medians perpendicular to the picture plane) or to D and D′ (diagonals); the sides parallel to the picture plane stay horizontal. This gives the squares, the eight points and the ellipses of the three planes.`,'seq.ps8t':`Outline as envelope`,'seq.ps8':`The outline of the sphere is the curve tangent to all the ellipses. It coincides with the section of the tangent visual cone with vertex at O.`,'seq.ps9t':`Image of the sphere`,'seq.ps9':`Go over the outline; the ellipses and construction lines stay light.`,'seq.n2t':`Folded meridian plane`,'seq.n2':`Take the plane containing the projecting rays and the normal to the picture plane through the centre C: its trace on the picture plane is the axis a. Folded onto the picture plane, the sphere appears as a circle of centre C and radius r. The ray direction D∞ makes an angle θ with the normal to the picture plane and comes from the right triangle on the right: one leg is 1 (unit along the normal to the picture plane), the other is k, the reduction coefficient of the axis perpendicular to the picture plane, i.e. how far its image shifts. The hypotenuse is D∞, with tan θ = k.`,'seq.n3t':`Vertices of the outline`,'seq.n3':`The tangents to the circle parallel to D∞ touch it at T and meet the trace of the picture plane at (T)′. Carrying (T)′ across with a line perpendicular to the axis gives T′ on the axis a: a vertex of the outline ellipse.`,'seq.n4t':`Centres of the parallels`,'seq.n4':`On the diameter perpendicular to the picture plane take points 1, 2, 3, 4. For each, the parallel to D∞ meets the trace of the picture plane: carried onto the axis a it gives the centre 1′, 2′, 3′, 4′ of the parallel.`,'seq.n5t':`Circles of the parallels`,'seq.n5':`The parallels lie in planes parallel to the picture plane, so they are drawn in true shape: circles with centres 1′, 2′, 3′, 4′ and radius equal to half the chord of the sphere at that point.`,'seq.n6t':`Apparent outline`,'seq.n6':`The outline ellipse passes through the vertices T′ and is tangent to all the circles of the parallels.`,'seq.n7t':`Final drawing`,'seq.n7':`Go over the outline in a heavy line; the circles of the parallels and the construction lines stay light.`,'seq.ps4t':`Principal point and distance points`,'seq.ps4':`From the folded eye point draw the parallels to the directions of the plan: the perpendicular to the picture plane gives the principal point P, the 45° diagonals give the distance points D and D′ on the horizon line.`,'seq.ps5t':`Traces`,'seq.ps5':`Extend to the ground line the sides and medians perpendicular to the picture plane and the diagonals of the squares: these give their traces.`,'seq.tfq':`picture plane (edge-on)`,'seq.tfg':`ground`,
+ 'seq.s1t':`Whole figure`,'seq.s1':`The base parallel to the reference plane and the projections of the whole solid.`,'seq.s2t':`Traces of the cutting plane`,'seq.s2':`Draw the traces of the cutting plane.`,'seq.s3t':`Points on the edges`,'seq.s3':`Find where the plane meets the edges and project them onto the planes.`,'seq.s4t':`True shape of the section`,'seq.s4':`Fold the cutting plane down: the section in true shape.`,
+'sh.big':`The measures are too large for this sheet: to fit they would need to be reduced to 1:{n}{h}.`,'sh.half':` (halved)`,'sh.bigA':` Or choose a larger sheet ({a}).`,'sh.cons':`Part of the construction (folding, horizon, vanishing points) falls outside the border: reduce the distances or press Fit.`,'sh.consP':`The complete drawing (viewpoint, vanishing points, traces and plan) does not fit inside the border: reduce the distance D, move the solid closer to the picture plane or reduce the measures.`,'sh.pos':`The drawing runs outside the border: press Fit to centre it.`,'sh.sm':`The drawing fills little of the sheet: the measures could be enlarged to {n}:1{h}.`,'sh.dbl':` (doubled)`,'sh.smA':` Or choose a smaller sheet ({a}).`,'dl.png':`Image (PNG)`,'dl.pdf':`PDF`,'sh.hl':`HL`,'sh.layT':`Arranges the drawing on the sheet in the best way: in the VP, HP and LP quadrants (orthogonal projections) or centred on the picture plane (axonometry and perspective)`,'sh.layNeed':`Choose the sheet format first`,
  'lab.edge':`Edge (midpoint)`,'lab.face':`Face (centre)`,'ck.pts':`Show selection points of edges and faces`,'lab.ptsN':`Click a vertex, the midpoint of an edge (green) or the centre of a face (orange) to read and change its distances from the planes.`,
  'lab.alE':`Orient the edge:`,'lab.alF':`Orient the face:`,'lab.alEp':`Edge parallel to {p}`,'lab.alEq':`Edge perpendicular to {p}`,'lab.alFp':`Face parallel to {p}`,'lab.alFq':`Face perpendicular to {p}`,
  'lab.alNo':`Not possible with this solid's rotations.`,'lab.posLim':`Position only partly reached: the solids cannot leave the working space. With the lock closed they move together: open it to move a single solid.`,'lab.alAx':`The solid's axis was changed too.`,
@@ -1329,7 +1358,12 @@ Object.assign(TR.zh,{
  'lab.fmt':`图纸`,'lab.fmtT':`图纸幅面`,'lab.fmtH':`横向`,'lab.fmtV':`纵向`,'lab.fmtNo':`不显示图纸`,
  'lab.fmtNote':`翻转投影面时，图框（1:1 比例）会出现在空间中。所有尺寸均以厘米为单位。`,
  'lab.fmtFit':`图形超出图框：请选择更大的幅面`,
- 'sh.lay':`排版`,'sh.big':`尺寸对该幅面过大：需缩小至 1:{n}{h} 才能放入。`,'sh.half':`（减半）`,'sh.bigA':`或选择更大的幅面（{a}）。`,'sh.cons':`部分作图线（翻折、视平线、灭点）超出图框：请减小距离或点“排版”。`,'sh.consP':`完整作图（视点、灭点、迹点和平面图）放不进图框：请减小距离 D、使立体靠近画面或缩小尺寸。`,'sh.pos':`图形超出图框：请点“排版”居中。`,'sh.sm':`图形在幅面中偏小：可放大至 {n}:1{h}。`,'sh.dbl':`（加倍）`,'sh.smA':`或选择更小的幅面（{a}）。`,'dl.png':`图片 (PNG)`,'dl.pdf':`PDF`,'sh.hl':`视平线`,'sh.layT':`将图形在图纸上排版得最佳：正投影时置于 V、H、W 面各自的象限内，轴测或透视时居中于画面`,'sh.layNeed':`请先选择图纸幅面`,
+ 'sh.lay':`排版`,
+ 'seq.btn':`作图顺序`,'seq.of':`第 {a} 步，共 {b} 步`,'seq.prev':`上一步`,'seq.next':`下一步`,'seq.play':`播放`,'seq.pause':`暂停`,'seq.x':`关闭作图顺序`,
+ 'seq.b1t':`坐标轴和基线`,'seq.b1':`画出参考坐标轴和基线。`,'seq.b2t':`底面的水平投影`,'seq.b2':`在水平面上画出底面：平面图。`,'seq.b3t':`正面投影 (V)`,'seq.b3':`由水平投影引竖直联系线并取立体高度，作出正面图。`,'seq.b4t':`侧面投影 (W)`,'seq.b4':`由正面图引水平联系线，并取平面图中的深度，作出侧面图。`,
+ 'seq.i1t':`坐标轴与辅助平面的迹线`,'seq.i1':`画出坐标轴，以及包含底面的投影面垂直面的迹线。`,'seq.i2t':`平面的旋转展开`,'seq.i2':`把平面旋转到投影面上，得到底面的实形。`,'seq.i3t':`翻转圆弧`,'seq.i3':`以迹线交点为圆心的圆弧，把翻转后平面上的尺寸转移到同一条未翻转的迹线上。`,'seq.i4t':`水平投影 (H)`,'seq.i4':`把量取的尺寸转移到迹线上，得到各点的投影：先作平面图。`,'seq.i5t':`正面投影 (V)`,'seq.i5':`由平面图引联系线，并取迹线上转移的高度，作出正面图。`,'seq.i6t':`侧面投影 (W)`,'seq.i6':`由正面图引联系线，并取平面图中的深度，作出侧面图。`,'seq.a1t':`实形平面图`,'seq.a1':`在过原点 O 的水平轴下方、竖直轴一侧画出立体底面的实形。`,'seq.a2t':`轴测轴`,'seq.a2':`画出轴测的 x、y、z 轴及其倾角，以及水平、竖直参考轴。`,'seq.a8t':`水平轴上的尺寸`,'seq.a8':`由图形各顶点作水平轴的垂线，得到到竖直轴的距离。`,'seq.a9t':`竖直轴上的尺寸`,'seq.a9':`由各顶点作竖直轴的垂线，得到到水平轴的距离。`,'seq.a7t':`转移圆弧`,'seq.a7':`以 O 为圆心的圆弧把竖直轴和水平轴上的尺寸转移到底面所在的轴测轴上。`,'seq.a3t':`轴测中的底面`,'seq.a3':`由轴上各点作轴的平行线，得到底面各顶点。`,'seq.a4t':`竖直棱线`,'seq.a4':`由底面各顶点作平行于 z 轴的线，并量取高度。`,'seq.a4pt':`立体的顶点`,'seq.a4p':`确定顶点（z 轴上的高度），并与底面各顶点连线。`,'seq.a5t':`顶面`,'seq.a5':`画出与底面相对的顶面：棱线与底面对应棱线平行。`,'seq.a6t':`可见性与着色`,'seq.a6':`看不见的棱线画虚线，可见的面着色。`,'seq.tf':`实形`,'seq.c5yt':`y 轴上的高度`,'seq.c5y':`在垂直于底面的 y 轴上取立体的高度。`,'seq.c5zt':`z 轴上的高度`,'seq.c5z':`在垂直于底面的 z 轴上取立体的高度。`,'seq.c1pt':`轴间的实形图`,'seq.c1p':`水平面为实形：直接在 x、y 轴之间画出底面。`,'seq.c1ft':`轴间的实形图`,'seq.c1f':`正平面为实形：直接在 x、z 轴之间画出底面。`,'seq.c2t':`垂直于底面的棱线`,'seq.c2':`由底面各顶点作垂直于底面方向轴的平行线，并取相应长度。`,'seq.c2pt':`立体的顶点`,'seq.c2p':`在垂直于底面的轴上确定顶点，并与底面各顶点连线。`,'seq.pr1t':`地平线与视平线`,'seq.pr1':`画出地平线 LT，在其上方按视点高度画出视平线 LO；主点在视平线上。`,'seq.pr2t':`翻转的视点`,'seq.pr2':`视点 O 翻转到画面上：位于主点的竖直线上，与主点的距离等于视点到画面的距离。`,'seq.pr3t':`翻转的平面图`,'seq.pr3':`绕地平线把立体的平面图翻转到画面上：画面后方的部分在地平线之下。`,'seq.pr4t':`视线与灭点`,'seq.pr4':`从翻转的视点作平面图各边的平行线：与视平线相交得到灭点。`,'seq.pr5t':`各边的迹点`,'seq.pr5':`把平面图的各边延长到地平线：得到各边在画面上的迹点 T。`,'seq.pr6t':`迹点上的高度`,'seq.pr6':`由迹点向上量取棱线的真实高度。`,'seq.pr7t':`灭线`,'seq.pr7':`把各迹点与其边的灭点相连：得到各边的透视像。`,'seq.pr8t':`立体的透视图`,'seq.pr8':`各直线的交点即顶点：画出立体的棱线。`,'seq.g2t':`水平投影`,'seq.g2':`画出水平大圆：圆心 C′、半径 r。球的水平投影是半径为 r 的圆。`,'seq.g3t':`投影连线`,'seq.g3':`从水平投影向正面投影作竖直投影连线。`,'seq.g4t':`正面投影`,'seq.g4':`圆心 C″ 在 C′ 的正上方，高度等于球心高度：画出半径为 r 的圆。`,'seq.g5t':`投影连线与圆弧`,'seq.g5':`从正面投影作水平投影连线；水平投影的深度用以投影轴原点为圆心的圆弧转到侧面。`,'seq.g6t':`侧面投影`,'seq.g6':`用投影连线与深度画出半径为 r 的圆：球的三面投影相同。`,'seq.q1t':`轴测轴`,'seq.q1':`画出 x、y、z 轴及其倾角；球心 C 相对于原点定位。`,'seq.q2t':`直径`,'seq.q2':`过球心 C 画出轮廓的两条直径：它们是球上垂直于投射线的两条直径的像，也是外切正方形的中线。长度与倾角见下。`,'seq.q3t':`外切正方形`,'seq.q3':`过直径的端点作另一直径的平行线：得到外切正方形（斜轴测中为平行四边形），其边与球相切。`,'seq.q4t':`切点`,'seq.q4':`直径的端点就是轮廓线与正方形各边相切的四个点。`,'seq.q5t':`球的轮廓`,'seq.q5':`画出在四个切点与各边相切的曲线：正轴测为圆，斜轴测为椭圆。`,'seq.ps3t':`平面图与侧面图`,'seq.ps3':`画出平面图和侧面图（左侧）。侧面图中球是半径 r 的圆：赤道与两个纬圆由已知高度的水平面截得；各平面上的半弦就是截面半径 ρ。平面图中各截面是半径 ρ 的同心圆，各自内接于边平行、垂直于画面的正方形，并作中线、对角线与八个点。`,'seq.ps6t':`由侧面图取高度`,'seq.ps6':`三个平面的高度在侧面图上读取，并从地平线起竖直量到各迹点上。`,'seq.ps7t':`正方形、八个点与椭圆`,'seq.ps7':`把各迹点与 P（垂直于画面的边和中线）或 D、D′（对角线）相连；平行于画面的边保持水平。得到三个平面的正方形、八个点与椭圆。`,'seq.ps8t':`以包络线作轮廓`,'seq.ps8':`球的轮廓是与所有椭圆相切的曲线，与以 O 为顶点的切视锥截面重合。`,'seq.ps9t':`球的透视图`,'seq.ps9':`描深轮廓；椭圆与作图线保持浅细。`,'seq.n2t':`翻转的子午面`,'seq.n2':`取过球心 C、含投射线与画面法线的平面：它在画面上的迹线是轴 a。把它翻转到画面上，球成为圆心 C、半径 r 的圆。投射方向 D∞ 与画面法线成 θ 角，由右侧直角三角形得出：一条直角边为 1（沿画面法线的单位），另一条为 k（垂直于画面的轴的变形系数，即其像的位移），斜边即 D∞，tan θ = k。`,'seq.n3t':`轮廓的顶点`,'seq.n3':`作圆的平行于 D∞ 的切线，切点 T，与画面迹线交于 (T)′。把 (T)′ 用垂直于轴的直线移到轴 a 上得 T′：这是轮廓椭圆的顶点。`,'seq.n4t':`纬圆圆心`,'seq.n4':`在垂直于画面的直径上取点 1、2、3、4。过各点作 D∞ 的平行线交画面迹线，移到轴 a 上即得纬圆圆心 1′、2′、3′、4′。`,'seq.n5t':`纬圆`,'seq.n5':`纬圆在平行于画面的平面内，按实形绘出：圆心 1′、2′、3′、4′，半径等于该处球弦的一半。`,'seq.n6t':`视轮廓`,'seq.n6':`轮廓椭圆过各顶点 T′，并与所有纬圆相切。`,'seq.n7t':`最终图形`,'seq.n7':`描深轮廓线；纬圆与作图线保持浅细。`,'seq.ps4t':`主点与距离点`,'seq.ps4':`从翻转的视点作平面图各方向的平行线：垂直于画面的方向得主点 P，45° 对角线在视平线上得距离点 D 和 D′。`,'seq.ps5t':`迹点`,'seq.ps5':`把垂直于画面的边和中线以及各正方形的对角线延长到地平线：得到它们的迹点。`,'seq.tfq':`画面（侧视）`,'seq.tfg':`地面`,
+ 'seq.s1t':`完整图形`,'seq.s1':`与基准面平行的底面，以及整个立体的投影。`,'seq.s2t':`截平面的迹线`,'seq.s2':`画出截平面的迹线。`,'seq.s3t':`棱上的点`,'seq.s3':`求出截平面与各棱的交点，并投影到各投影面上。`,'seq.s4t':`截面实形`,'seq.s4':`把截平面旋转展开，得到截面的实形。`,
+'sh.big':`尺寸对该幅面过大：需缩小至 1:{n}{h} 才能放入。`,'sh.half':`（减半）`,'sh.bigA':`或选择更大的幅面（{a}）。`,'sh.cons':`部分作图线（翻折、视平线、灭点）超出图框：请减小距离或点“排版”。`,'sh.consP':`完整作图（视点、灭点、迹点和平面图）放不进图框：请减小距离 D、使立体靠近画面或缩小尺寸。`,'sh.pos':`图形超出图框：请点“排版”居中。`,'sh.sm':`图形在幅面中偏小：可放大至 {n}:1{h}。`,'sh.dbl':`（加倍）`,'sh.smA':`或选择更小的幅面（{a}）。`,'dl.png':`图片 (PNG)`,'dl.pdf':`PDF`,'sh.hl':`视平线`,'sh.layT':`将图形在图纸上排版得最佳：正投影时置于 V、H、W 面各自的象限内，轴测或透视时居中于画面`,'sh.layNeed':`请先选择图纸幅面`,
  'lab.edge':`棱（中点）`,'lab.face':`面（中心）`,'ck.pts':`显示棱和面的选取点`,'lab.ptsN':`点击顶点、棱的中点（绿色）或面的中心（橙色），可读取并修改其到各投影面的距离。`,
  'lab.alE':`调整棱的方向：`,'lab.alF':`调整面的方向：`,'lab.alEp':`棱平行于{p}`,'lab.alEq':`棱垂直于{p}`,'lab.alFp':`面平行于{p}`,'lab.alFq':`面垂直于{p}`,
  'lab.alNo':`该立体的旋转无法做到。`,'lab.posLim':`只达到了部分位置：立体不能超出工作空间。锁定时它们一起移动：解锁后可单独移动一个立体。`,'lab.alAx':`同时更改了立体的轴。`,
@@ -1358,7 +1392,7 @@ const PRESETS=[
  {id:'mg1',grp:1,mode:'monge',psi:0,phi:0},
  {id:'mg2',mode:'monge',psi:30,phi:0},
  {id:'mg3',adv:true,fb:'mg1',mode:'monge',psi:30,phi:25},
- {id:'iso',grp:1,mode:'ortho',psi:-45,phi:35.264},
+ {id:'iso',grp:1,mode:'ortho',psi:45,phi:35.264},
  {id:'dim',adv:true,fb:'iso',mode:'ortho',psi:-20.705,phi:19.471},
  {id:'tri',adv:true,fb:'iso',mode:'ortho',psi:-30,phi:20},
  {id:'cav',grp:1,mode:'obl',psi:0,phi:0,alpha:45,q:1},
@@ -1377,7 +1411,7 @@ const GENERIC={get ortho(){return tx('gen.ortho')},get obl(){return tx('gen.obl'
 let ribAnim=null,measAnim=null;
 const state={
   preset:'pa',modified:false,mode:'persp',quadro:'V',solid:'cubo',
-  psi:-30,phi:0,theta:0,scale:1,ms:false,mw:5,mv:5,mz:5,adv:false,tilt:'solid',ang:0,mh:1.25,d:1.5,h:0,alpha:45,q:1,D:7.5,Ez:5,Ex:0,
+  base:'auto',psi:-30,phi:0,theta:0,scale:1,ms:false,mw:5,mv:5,mz:5,adv:false,tilt:'solid',ang:0,mh:1.25,d:1.5,h:0,alpha:45,q:1,D:7.5,Ez:5,Ex:0,
   dl:null,cut:false,cutH:0.6,cutI:0,cutR:0,cutO:'pv',cutT:0,cutF:false,cutK:'back',mgLock:true,ePon:true,ePX:2,ePD:2,ePZ:2.5,ePrel:'free',ePT:0.5,eRon:false,eRX1:8,eRD1:3.5,eRX2:2,eRZ2:5,eRpl:'free',eRTa:3,eRTb:4,eRang:40,eSon:false,eSX1:3,eSD1:2,eSX2:7.5,eSZ2:4,eSrel:'free',eST:0.5,eSTa:5,eSTb:2.5,eSang:120,eAon:false,eAk:'gen',eAX:1.5,eAa:40,eAb:50,eAY:3,eAZ:4,eBon:false,eBk:'gen',eBX:6,eBa:130,eBb:60,eBY:2,eBZ:5,pPlanOff:false,isoOn:false,iAx:0,iAy:0,iAz:0,iBx:0,iBy:0,iBz:0,isoNA:'A',isoNB:'B',isoPrev:'fig_quad',shadow:false,hideRib:false,showRabB:false,hidePl:false,ribPl:'auto',shMode:'par',lx:-4.5,ly:-6.5,lz:7,
   /*LAB*/lab:false,sheet:null,labSel:'A',solB:'esagonale',labN:2,solC:'cubo',solD:'pir_quadrata',cAx:'z',cRot:0,cW:0.8,cV:0.8,cH:0.8,cX:0,cD:4,cZ:1,dAx:'z',dRot:0,dW:0.8,dV:0.8,dH:0.8,dX:0,dD:4,dZ:7,aAx:'y',aRot:0,aW:1.3,aV:1.3,aH:1.3,aX:-0.5,aD:4,aZ:3.2,bAx:'z',bRot:0,bW:1.3,bV:1.3,bH:1.3,bX:0.6,bD:3.6,bZ:3.4,labPl:'po',labF:0.5,labAnim:false,labTrail:true,labCons:true,laz:-125,lel:45,shV:null,shAll:false,sel:null,solo:false,rib:false,ribT:0,meas:false,measT:0,color:false,
   show:{rays:true,image:true,hidden:true,axes:true,vp:true,solid:true,labels:true,inset:true,hd:true,letters:true,traces:true,srays:true,cons:true}
@@ -2200,7 +2234,8 @@ function computeCore(){
   if(state.mode==='monge')return computeMonge();
   // QH: quadro orizzontale (planimetrica, militare). Il sistema del quadro viene poi ruotato di -90° intorno a X: il solido poggia sul quadro, l'osservatore sta sopra.
   const QH=state.quadro==='H'&&state.mode==='obl';
-  const R=new THREE.Matrix4().makeRotationX((state.phi+(QH?90:0))*D2R).multiply(new THREE.Matrix4().makeRotationY(state.theta*D2R)).multiply(new THREE.Matrix4().makeRotationZ(state.psi*D2R));
+  const BSEL=(state.mode==='obl'||state.mode==='ortho')&&!state.lab&&!solidFull.round&&!(typeof entIs==='function'&&entIs())?(state.base&&state.base!=='auto'?state.base:(state.mode==='obl'&&!QH?'xz':'xy')):'xy',BNT=BSEL!=='xy';
+  const R0=new THREE.Matrix4().makeRotationX((state.phi+(QH?90:0))*D2R).multiply(new THREE.Matrix4().makeRotationY(state.theta*D2R)).multiply(new THREE.Matrix4().makeRotationZ(state.psi*D2R)),R=BNT?R0.clone().multiply(BSEL==='xz'?new THREE.Matrix4().set(-1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,1):new THREE.Matrix4().set(0,0,1,0, 1,0,0,0, 0,1,0,0, 0,0,0,1)):R0;
   const G=QH?new THREE.Matrix4().makeRotationX(-Math.PI/2):new THREE.Matrix4();
   const RA=typeof circAlign==='function'?circAlign(R,state.mode==='ortho'?[V(0,1,0)]:state.mode==='obl'?[V(-state.q*Math.cos(state.alpha*D2R),1,-state.q*Math.sin(state.alpha*D2R)).normalize()]:[]):new THREE.Matrix4();CIRC_RA=RA;   /* cerchi: otto punti sul diametro di massima larghezza */
   const sc=state.lab?1:state.scale,Wv=solid.v.map(p=>p.clone().applyMatrix4(RA).multiplyScalar(sc).applyMatrix4(R)),WvB=solidFull===solid?Wv:solidFull.v.map(p=>p.clone().applyMatrix4(RA).multiplyScalar(sc).applyMatrix4(R));
@@ -2211,8 +2246,9 @@ function computeCore(){
     WvB.forEach(p=>{if(p.y<mn)mn=p.y;if(p.z<mz)mz=p.z;cR+=p.z;});
     solidFull.v.forEach(p=>{const z=p.z*sc;if(z<sz)sz=z;cS+=z;});
     // con 'si inclina il quadro' il solido appare in piedi: la sua quota si calcola sul solido non ruotato
-    const base=state.tilt==='quadro'?sz+(cR-cS)/WvB.length:mz;
+    const base=(state.tilt==='quadro'&&!BNT)?sz+(cR-cS)/WvB.length:mz;
     T=V(0,state.d-mn,state.h-base);}
+  if(BNT){let mnx=Infinity;WvB.forEach(p=>{if(p.x<mnx)mnx=p.x;});T.x=-mnx;}
   Wv.forEach(p=>p.add(T));
   if(WvB!==Wv)WvB.forEach(p=>p.add(T));
   const persp=state.mode==='persp',eye=V(state.Ex,-state.D,state.Ez);
@@ -2232,10 +2268,10 @@ function computeCore(){
     if(e.smooth){draw=fr.length===2&&fr[0]!==fr[1]||!!solid.flat;visible=true;}   // sulle superfici lisce si disegna solo il contorno apparente
     return{a:e.a,b:e.b,axis:e.axis,visible,draw};});
   if(solid.nc)occludeEdges(solid,Wv,faces.map(f=>f.front),edges,persp?(P=>{const d=eye.clone().sub(P),t=d.length();return{d:d.divideScalar(t),t};}):(()=>{const d=rd.clone().negate();return{d,t:1e9};}));
-  const o=solid.origin.clone().multiplyScalar(sc).applyMatrix4(R).add(T);
-  const dirs=[V(1,0,0),V(0,1,0),V(0,0,1)].map(e=>e.transformDirection(R));
+  const o=(BSEL==='xz'?solid.origin.clone().add(V(solid.ext.x,0,0)):solid.origin.clone()).multiplyScalar(sc).applyMatrix4(R).add(T);
+  const dirs=[V(1,0,0),V(0,1,0),V(0,0,1)].map(e=>e.transformDirection(R0));
   const axis=dirs.map((a,i)=>{
-    const L=solid.ext.getComponent(i)*sc+1.3,tip=o.clone().addScaledVector(a,L),q0=Q(o),q1=Q(o.clone().add(a));
+    const L=solid.ext.getComponent(BNT?(BSEL==='xz'?[0,2,1]:[2,0,1])[i]:i)*sc+1.3,tip=o.clone().addScaledVector(a,L),q0=Q(o),q1=Q(o.clone().add(a));
     return{a,L,tip,qo:q0,qt:Q(tip),k:persp?null:q1.distanceTo(q0),ang:Math.atan2(q1.z-q0.z,q1.x-q0.x)};});
   const vps=[null,null,null];
   if(persp)dirs.forEach((a,i)=>{if(Math.abs(a.y)>0.02){const t=state.D/a.y,p=V(eye.x+a.x*t,0,eye.z+a.z*t);if(p.length()<70)vps[i]=p;}});
@@ -2245,11 +2281,11 @@ function computeCore(){
   const centerW=center.clone().applyMatrix4(G);
   // solido fermo, quadro inclinato: stessa trasformazione rigida applicata a tutto l'insieme (quadro, raggi, immagine) tranne al solido
   let Gf=G;const tilt=state.tilt==='quadro';
-  if(tilt){const Rs=new THREE.Matrix4().extractRotation(G.clone().multiply(R)).invert();
+  if(tilt){const Rs=new THREE.Matrix4().extractRotation(G.clone().multiply(R0)).invert();
     Gf=new THREE.Matrix4().makeTranslation(centerW.x,centerW.y,centerW.z).multiply(Rs).multiply(new THREE.Matrix4().makeTranslation(-centerW.x,-centerW.y,-centerW.z)).multiply(G);}
   const rdW=rd?rd.clone().transformDirection(Gf):null;
   const dyn=(!state.cut&&solidFull.round)?roundDyn(R,sc,T,eye,persp,rd):null,cons=(dyn&&state.show.cons)?dyn.cons:[],rp=dyn?dyn.rp:null;
-  return{QH,G:Gf,tilt,centerW,rdW,sc,vang,R,T,W:Wv,Qv,Q,src,faces,edges,o,dirs,axis,vps,eye,rd,persp,center,cons,rp};
+  return{RB:BSEL,QH,G:Gf,tilt,centerW,rdW,sc,vang,R,T,W:Wv,Qv,Q,src,faces,edges,o,dirs,axis,vps,eye,rd,persp,center,cons,rp};
 }
 
 function computeMonge(){
@@ -3249,6 +3285,72 @@ function pickAt(pk,px,py){
   cv.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!dr.m&&Math.hypot(dx,dy)<4)return;if(!dr.m){dr.m=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}cv.style.cursor='grabbing';}SHZ.x=dr.ox+dx;SHZ.y=dr.oy+dy;redraw();});
   const end=e=>{if(!dr)return;if(dr.m)cv.style.cursor='';dr=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('dblclick',e=>{if(cv._zm&&(SHZ.z!==1||SHZ.x||SHZ.y))zoomAt(0,0,0);});})();
+
+/* ---- Sequenza di disegno: modalità guidata passo-passo sul foglio (Monge) ---- */
+var SEQ={t:1,on:false,step:1,n:1,play:false,tm:null,map:null,act:false,ph:'paper',cfg:'simple',HI:'#0a6cff'};
+window.__SEQ=SEQ;function PH(k){if(SEQ.act)SEQ.ph=k;}
+function seqVis(k){if(!SEQ.act||k==null||k==='paper'||SEQ.fin)return 3;let t=SEQ.map[k];if(t==null)t=SEQ.map.misc;return t>SEQ.step?0:t===SEQ.step?1:2;}
+function seqOK(S){return !!(S&&S.mg&&!state.lab&&!state.shadow&&!entIs()&&!state.isoOn);}   // ombre, laboratorio ed enti hanno altri procedimenti: niente sequenza
+function seqCfg(S){const rbS=msecOn(S)&&!S.ex.rab.out;
+  if(state.solid==='sfera'&&!state.cut)return 'sph';
+  if(state.cut&&S.ex&&S.ex.tr&&S.ex.tr.length)return rbS?'sec4':'sec3';
+  if(S.ex&&(S.ex.rabBs||[]).some(q=>!q.out))return 'inc';
+  return 'simple';}
+function seqMap(cfg,step){const n={simple:4,inc:6,sec3:3,sec4:4,sph:6}[cfg];let m;
+  if(cfg==='sph')m={ax:1,po:2,ray_b:3,rays:3,pv:4,ray_c:5,pl:6};
+  else if(cfg==='simple')m={ax:1,po:2,ray_b:3,pv:3,ray_c:4,pl:4,rays:3};
+  else if(cfg==='inc')m={ax:1,tr:1,rab:2,trf:2,rabrays:3,po:4,ray_b:5,pv:5,ray_c:6,pl:6,rays:5};
+  else{const v=step>=3?3:1;m={ax:1,po:v,pv:v,pl:v,rays:v,ray_b:v,ray_c:v,tr:2,pts:3,rab:4,trf:4,rabrays:4};}
+  m.misc=n;return{m,n};}
+const SEQ_CAP={sph:['b1','g2','g3','g4','g5','g6'],simple:['b1','b2','b3','b4'],inc:['i1','i2','i3','i4','i5','i6'],sec3:['s1','s2','s3'],sec4:['s1','s2','s3','s4']};
+function drawSheet(ctx,w,h,S,big){
+  if(!(SEQ.on&&big&&!window.__shEx&&seqOK(S))){SEQ.act=false;return drawSheet0(ctx,w,h,S,big);}
+  const cfg=seqCfg(S);let mm=seqMap(cfg,1);SEQ.n=mm.n;SEQ.cfg=cfg;SEQ.keys=null;SEQ.fin=false;SEQ.sfx='';SEQ.step=Math.max(1,Math.min(SEQ.n,SEQ.step));mm=seqMap(cfg,SEQ.step);SEQ.map=mm.m;
+  let SS=S;
+  let rest=false;
+  if((cfg==='sec3'||cfg==='sec4')&&SEQ.step<=2){   // figura intera: il solido senza il taglio, con le tracce del piano secante
+    const c0=state.cut;try{state.cut=false;refreshSolid();rest=true;const S2=compute();computeExtras(S2);state.cut=c0;S2.ex=Object.assign({},S2.ex,{tr:S.ex.tr});SS=S2;SEQ.dbg='uncut';}
+    catch(e){state.cut=c0;SS=S;SEQ.dbg='ERR '+e.message;}}
+  SEQ.act=true;SEQ.ph='paper';
+  ['stroke','fill','fillText'].forEach(m=>{const f=CanvasRenderingContext2D.prototype[m];
+    ctx[m]=function(...a){const v=seqVis(SEQ.ph);if(v===0)return;if(v===3)return f.apply(this,a);
+      const ga=this.globalAlpha,ss=this.strokeStyle,fs=this.fillStyle,lw=this.lineWidth;
+      try{if(v===2)this.globalAlpha=ga*0.45;else if(v===1&&SEQ.t<1)this.globalAlpha=ga*(0.1+0.9*SEQ.t);if(v===2){}else if(m==='stroke'){this.strokeStyle=SEQ.HI;this.lineWidth=lw+0.5;}else if(m==='fillText')this.fillStyle=SEQ.HI;
+        return f.apply(this,a);}finally{this.globalAlpha=ga;this.strokeStyle=ss;this.fillStyle=fs;this.lineWidth=lw;}};});
+  try{drawSheet0(ctx,w,h,SS,big);}
+  finally{SEQ.act=false;['stroke','fill','fillText'].forEach(m=>{delete ctx[m];});if(rest){state.cut=true;refreshSolid();}try{if(SEQ.step<SEQ.n){const e=sheetMsgEl(true);if(e)e.hidden=true;}}catch(_){}}
+}
+(function(){
+  const cv=document.getElementById('img-cv');if(!cv||!cv.parentElement)return;const par=cv.parentElement;
+  const bx=document.createElement('div');bx.id='seqbox';bx.hidden=true;
+  bx.innerHTML='<div id="seqpanel" hidden><div class="cap"><b class="st"></b><span class="tx"></span></div><div class="ct"><button type="button" class="pv">|◀</button><button type="button" class="pp">▶</button><button type="button" class="nx">▶|</button><div class="slw"><input type="range" class="sl" min="1" max="2" step="1"><div class="tk"></div></div><span class="of"></span><button type="button" class="x">✕</button></div></div>'+
+    '<button type="button" id="seqbtn" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5 6 4l2.5 6 2-3 3 6.5"/></svg><span class="bt"></span></button>';
+  par.appendChild(bx);
+  const q=c=>bx.querySelector(c),redraw=()=>{if(lastS)drawImage(cv,lastS,true);};
+  const stop=()=>{SEQ.play=false;if(SEQ.tm){clearInterval(SEQ.tm);SEQ.tm=null;}};
+  const anim=()=>{if(SEQ.raf)cancelAnimationFrame(SEQ.raf);const t0=performance.now();SEQ.t=0;const f=now=>{SEQ.t=Math.min(1,(now-t0)/450);redraw();SEQ.raf=SEQ.t<1?requestAnimationFrame(f):0;};SEQ.raf=requestAnimationFrame(f);};
+  const go=n=>{const o=SEQ.step;SEQ.step=Math.max(1,Math.min(SEQ.n,n));if(SEQ.step!==o)anim();else redraw();};
+  document.addEventListener('keydown',e=>{if(!SEQ.on||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();stop();go(SEQ.step+1);}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();stop();go(SEQ.step-1);}});
+  q('#seqbtn').addEventListener('click',e=>{e.stopPropagation();stop();SEQ.on=!SEQ.on;SEQ.step=1;SEQ.t=1;redraw();});
+  q('.x').addEventListener('click',e=>{e.stopPropagation();stop();SEQ.on=false;redraw();});
+  q('.pv').addEventListener('click',e=>{e.stopPropagation();stop();go(SEQ.step-1);});
+  q('.nx').addEventListener('click',e=>{e.stopPropagation();stop();go(SEQ.step+1);});
+  q('.tk').addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i){e.stopPropagation();stop();go(+i);}});
+  q('.sl').addEventListener('input',e=>{e.stopPropagation();stop();go(+e.target.value);});
+  q('.pp').addEventListener('click',e=>{e.stopPropagation();if(SEQ.play){stop();redraw();return;}if(SEQ.step>=SEQ.n)SEQ.step=1;SEQ.play=true;redraw();
+    SEQ.tm=setInterval(()=>{if(SEQ.step>=SEQ.n){stop();redraw();return;}SEQ.step++;anim();},1900);});
+  ['pointerdown','wheel','dblclick'].forEach(ev=>bx.addEventListener(ev,e=>e.stopPropagation()));
+  window.seqUI=function(show){if(!show&&SEQ.on&&!SEQ.act){}
+    bx.hidden=!show;if(!show){return;}
+    q('.bt').textContent=tx('seq.btn');q('#seqbtn').setAttribute('aria-pressed',String(SEQ.on));q('#seqbtn').hidden=SEQ.on;q('#seqpanel').hidden=!SEQ.on;
+    if(!SEQ.on)return;
+    const k=(SEQ.keys||SEQ_CAP[SEQ.cfg]||SEQ_CAP.simple)[SEQ.step-1]||'b1';
+    q('.st').textContent=tx('seq.'+k+'t');q('.tx').textContent=tx('seq.'+k)+(SEQ.keys&&['a7','c5y','c5z','q2','q3','n3'].includes(SEQ.keys[SEQ.step-1])&&SEQ.sfx?' '+SEQ.sfx:'');
+    const sl=q('.sl');sl.max=SEQ.n;sl.value=SEQ.step;const tk=q('.tk');if(tk.childElementCount!==SEQ.n)tk.innerHTML=Array.from({length:SEQ.n},(_,i)=>'<i data-i="'+(i+1)+'" style="left:calc(8px + (100% - 16px)*'+(SEQ.n>1?i/(SEQ.n-1):0)+')"></i>').join('');[...tk.children].forEach((d,i)=>d.classList.toggle('on',i<SEQ.step));
+    q('.of').textContent=tx('seq.of').replace('{a}',SEQ.step).replace('{b}',SEQ.n);
+    q('.pp').textContent=SEQ.play?'❚❚':'▶';q('.pp').title=tx(SEQ.play?'seq.pause':'seq.play');q('.pv').title=tx('seq.prev');q('.nx').title=tx('seq.next');q('.x').title=tx('seq.x');
+    q('.pv').disabled=SEQ.step<=1;q('.nx').disabled=SEQ.step>=SEQ.n;};
+})();
 function drawInset(S){drawImage(insetCv,S,false);drawImage(imgCv,S,true);}
 new ResizeObserver(()=>{if(typeof lastS!=='undefined'&&lastS)drawImage(insetCv,lastS,false);}).observe(insetCv);
 // comandi sul 3D: modo compatto (schermi stretti), menu scena, etichetta della famiglia, riquadro immagine riducibile, suggerimento
@@ -3383,7 +3485,8 @@ function secNumGroups(S,vi,L){const v=S.views[vi],seen=new Array(L.length).fill(
     for(let j=i+1;j<L.length;j++){const b=v.sh[L[j].ix];if(!seen[j]&&b&&Math.abs(a[0]-b[0])<1e-3&&Math.abs(a[1]-b[1])<1e-3){g.push(j);seen[j]=true;}}
     out.push({i:L[g[0]].ix,text:g.map(k=>projSym(L[k].ch,vi)).join('≡')});}
   return out;}
-function drawSheet(ctx,w,h,S,big){
+function drawSheet0(ctx,w,h,S,big){
+  PH('paper');
   const tiny=!big&&(w<330||h<230);   // anteprima minuscola: niente lettere né nomi dei piani (illeggibili)
   const lk=big?1.7:1,ex=(!tiny&&state.show.letters&&hasLetters())?(big?Math.min(62,w*0.1):34):0,pad=(big?Math.min(80,Math.min(w,h)*0.12):14)+ex*0.0;
   let x0=S.ext.xL,x1=S.ext.xL,z0=0,z1=0;
@@ -3415,7 +3518,7 @@ function drawSheet(ctx,w,h,S,big){
       if(SP._ent)entSheetMsg(SP._ent,big);else sheetAdvise(rM,Math.max(rM,rAll),true,big);}}
   ctx.lineCap='round';
   // linea di terra e asse PL/PV
-  ctx.strokeStyle='#14161c';ctx.lineWidth=1.3*lk;ctx.setLineDash([]);
+  PH('ax');ctx.strokeStyle='#14161c';ctx.lineWidth=1.3*lk;ctx.setLineDash([]);
   ctx.beginPath();ctx.moveTo(X(x0-0.3),Y(0));ctx.lineTo(X(x1+0.3),Y(0));ctx.moveTo(X(S.ext.xL),Y(z0-0.3));ctx.lineTo(X(S.ext.xL),Y(z1+0.3));ctx.stroke();
   LBL_EXTRA=[[X(x0-0.3),Y(0),X(x1+0.3),Y(0),100],[X(S.ext.xL),Y(z0-0.3),X(S.ext.xL),Y(z1+0.3),100]];
   const boxes=[],addBox=(x,y,bw_,bh_)=>boxes.push({x,y,w:bw_,h:bh_}),late=[],ttl=[],lateTxt=(t,x,y)=>{const f=ctx.font,fl=ctx.fillStyle;late.push(()=>{ctx.save();ctx.font=f;ctx.fillStyle=fl;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText(t,x,y);ctx.fillText(t,x,y);ctx.restore();});};   // i nomi dei piani (PV, PO, PL) si disegnano per ultimi, sopra le lettere dei punti
@@ -3424,11 +3527,14 @@ function drawSheet(ctx,w,h,S,big){
   if(SP){const fs=LPs||Math.max(9,Math.min(big?18:12,SP.s*(big?5.5:4.5))),pd=Math.max(4,SP.s*2.5);ctx.save();ctx.font='700 '+fs+'px "IBM Plex Sans","Noto Sans SC",sans-serif';ctx.fillStyle='#5b616e';ctx.textAlign='left';ctx.textBaseline='alphabetic';   /*SHEET: sigla di ogni quadrante*/
     [[tx('pln.pv'),SP.fx+pd,SP.fy+pd+fs*0.8],[tx('pln.pl'),X(S.ext.xL)+pd,SP.fy+pd+fs*0.8],[tx('pln.po'),SP.fx+pd,SP.fy+SP.fh-pd]].forEach(([t,x,y])=>{lateTxt(t,x,y);addBox(x,y-fs,ctx.measureText(t).width,fs+2);});ctx.restore();}
   // linee di richiamo
-  if(sh.rays&&sh.image){ctx.strokeStyle='#9aa0ae';ctx.lineWidth=0.6*lk;ctx.setLineDash([]);
-    solid.rayV.forEach(ix=>{const a=S.views[0].sh[ix],b=S.views[1].sh[ix],c=S.views[2].sh[ix];
-      ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(c[0]),Y(c[1]));
-      if(b[1]<-1e-6){const xa=X(S.ext.xL),r=X(S.ext.xL-b[1])-xa;ctx.moveTo(X(b[0]),Y(b[1]));ctx.lineTo(xa,Y(b[1]));ctx.moveTo(xa,Y(b[1]));ctx.arc(xa,Y(0),r,Math.PI/2,0,true);ctx.lineTo(X(c[0]),Y(c[1]));}
-      ctx.stroke();});ctx.setLineDash([]);}
+  PH('rays');if(sh.rays&&sh.image){ctx.strokeStyle='#9aa0ae';ctx.lineWidth=0.6*lk;ctx.setLineDash([]);
+    ['ray_b','ray_c'].forEach(rk=>{PH(rk);solid.rayV.forEach(ix=>{const a=S.views[0].sh[ix],b=S.views[1].sh[ix],c=S.views[2].sh[ix];
+      ctx.beginPath();
+      if(rk==='ray_b'){ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));}
+      else{ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(c[0]),Y(c[1]));
+        if(b[1]<-1e-6){const xa=X(S.ext.xL),r=X(S.ext.xL-b[1])-xa;ctx.moveTo(X(b[0]),Y(b[1]));ctx.lineTo(xa,Y(b[1]));ctx.moveTo(xa,Y(b[1]));ctx.arc(xa,Y(0),r,Math.PI/2,0,true);ctx.lineTo(X(c[0]),Y(c[1]));}}
+      ctx.stroke();});});ctx.setLineDash([]);}
+  PH('ax');
   // nomi dei piani: se nel foglio non c'è spazio per la frase estesa si scrive solo la sigla
   const FSANS='"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
   const vbx={};S.views.forEach(v=>{let a=1e9;v.sh.forEach(p=>{a=Math.min(a,p[0]);});vbx[v.key]=a;});
@@ -3444,6 +3550,7 @@ function drawSheet(ctx,w,h,S,big){
     for(const [pp,qq] of [[-dx,ax-xl],[dx,xr-ax],[-dy,ay-yt],[dy,yb-ay]]){if(Math.abs(pp)<1e-9){if(qq<0)return null;}else{const r=qq/pp;if(pp<0)u0=Math.max(u0,r);else u1=Math.min(u1,r);}}
     return u0>=u1?null:[ax+dx*u0,ay+dy*u0,ax+dx*u1,ay+dy*u1];};
   S.views.forEach(v=>{
+    PH(v.key);
     {const sd=S.ex.sd.find(o=>o.key===v.key);   // ombra portata sul piano della vista
      if(sd){ctx.save();clipSheet();{ctx.beginPath();ctx.rect(-1e4,-1e4,2e4,2e4);S.faces.forEach((f,fi)=>{if(!v.fr[fi])return;f.idx.forEach((j,i)=>{const q=v.sh[j];i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1]));});ctx.closePath();});ctx.clip('evenodd');}   // l'ombra non passa mai sopra la proiezione del solido
        ctx.beginPath();sd.pts.forEach((P,i)=>{const q=shPt(v.key,P);i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1]));});ctx.closePath();ctx.fillStyle='rgba(29,36,51,0.30)';ctx.fill();
@@ -3466,7 +3573,7 @@ function drawSheet(ctx,w,h,S,big){
         ctx.fillStyle='#b98a00';ctx.beginPath();ctx.arc(X(b[0]),Y(b[1]),(on?3.4:2.2)*lk,0,6.2832);ctx.fill();});
       ctx.restore();}
     if(state.cut&&sh.traces&&!state.hidePl){const t=S.ex.tr.find(o=>o.key===v.key);   // traccia del piano di taglio su questo piano
-      if(t){const a=shPt(v.key,t.a),b=shPt(v.key,t.b);ctx.save();clipSheet();ctx.strokeStyle='#d9731a';ctx.lineWidth=2*lk;ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.restore();
+      if(t){PH('tr');const a=shPt(v.key,t.a),b=shPt(v.key,t.b);ctx.save();clipSheet();ctx.strokeStyle='#d9731a';ctx.lineWidth=2*lk;ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.restore();
         {const q=clipSeg(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]));if(q)trLab.push({nm:trSym(v.key),ax:q[0],ay:q[1],bx:q[2],by:q[3],f:big?12:9});}}}
     let vx0=1e9,vz0=1e9,vz1=-1e9;v.sh.forEach(p=>{vx0=Math.min(vx0,p[0]);vz0=Math.min(vz0,p[1]);vz1=Math.max(vz1,p[1]);});
     ctx.fillStyle='#a3224f';ctx.font='600 '+(big?13:10)+'px "IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
@@ -3480,20 +3587,20 @@ function drawSheet(ctx,w,h,S,big){
       if(big&&!SP){ctx.font='500 13px "IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';put(l2,nearY);ctx.font='600 13px "IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';put(l1,nearY+dirn*lh);}
       else if(!SP)put(l1,nearY);}
   });
-  const SHI=shSheetDraw(ctx,S,X,Y,lk,big,clipSheet);
+  PH('misc');const SHI=shSheetDraw(ctx,S,X,Y,lk,big,clipSheet);
   /*LAB*/const nb0=boxes.length;LAB_LP=sheetLblPx(SP);LAB_ZF=SP?(zHide?0.01:1):ZF;LBL_BOXES=boxes;try{if(state.lab)labSheet(ctx,S,X,Y,lk,shPt);}finally{LBL_BOXES=null;}if(false)labSheet(ctx,S,X,Y,lk,shPt);else if(vtxOn(S))labSheetPk(ctx,S,X,Y,lk,shPt);if(!state.lab)figSheet(ctx,S,X,Y,lk,shPt,big);LAB_LP=null;LAB_ZF=1;late.forEach(f=>f());
-  ttl.forEach(B=>{   // nome del piano (PV, PL: sopra; PO: sotto) sempre fuori dalle lettere dei punti, mai mischiato con loro
+  PH('ax');ttl.forEach(B=>{   // nome del piano (PV, PL: sopra; PO: sotto) sempre fuori dalle lettere dei punti, mai mischiato con loro
     if(!B.L.length)return;const xa=Math.min(...B.L.map(l=>l.x)),xb=Math.max(...B.L.map(l=>l.x+l.w)),top=Math.min(...B.L.map(l=>l.y))-13,bot=Math.max(...B.L.map(l=>l.y))+3,LB=boxes.slice(nb0);let dy=0;
     for(let it=0;it<10;it++){const hit=LB.filter(b=>b.x<xb+3&&b.x+b.w>xa-3&&b.y<bot+dy+3&&b.y+b.h>top+dy-3);if(!hit.length)break;
       if(B.dir<0)dy=Math.min(dy,Math.min(...hit.map(b=>b.y))-4-bot);else dy=Math.max(dy,Math.max(...hit.map(b=>b.y+b.h))+4-top);}
     if(B.dir<0&&top+dy<3)dy=3-top;if(B.dir>0&&bot+dy>h-3)dy=h-3-bot;
     B.L.forEach(l=>{ctx.save();ctx.font=l.f;ctx.fillStyle=l.fl;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText(l.t,l.x,l.y+dy);ctx.fillText(l.t,l.x,l.y+dy);ctx.restore();});});
   // piano di sezione ribaltato sulla pianta attorno alla sua traccia: sezione in vera forma, con (α), (A), (B)… tra parentesi
-  for(const rbD of rbL){const gl=['α','β','γ'][rbL.indexOf(rbD)]||'α',rb=rbD,po=S.views[rb.vi],bs=!rbS,cT=bs?'#2f9a72':'#d9731a',cG=bs?'#6fb593':'#a4a9b6',cL=bs?'#1f6e4f':null,kw=bs?0.8:1,QR=md=>{const sx=S.ext.xL;return md==='pv'?[x0,sx,0,z1]:md==='po'?[x0,sx,z0,0]:[sx,x1,0,z1];},XL=(l,R)=>{let t0=-1e9,t1=1e9;const d=[l[1].x-l[0].x,l[1].y-l[0].y],p=[l[0].x,l[0].y];for(let k=0;k<2;k++){const lo=R[2*k],hi=R[2*k+1];if(Math.abs(d[k])<1e-12){if(p[k]<lo||p[k]>hi)return null;}else{let a=(lo-p[k])/d[k],b=(hi-p[k])/d[k];if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b);}}return t0<t1?[V(p[0]+d[0]*t0,p[1]+d[1]*t0,0),V(p[0]+d[0]*t1,p[1]+d[1]*t1,0)]:null;};ctx.save();ctx.lineJoin='round';
-    let w0=1e9,w1=-1e9;rb.P0.forEach(P=>{const q=P.clone().sub(rb.p0).dot(rb.u);w0=Math.min(w0,q);w1=Math.max(w1,q);});
+  PH('tr');for(const rbD of rbL){const gl=['α','β','γ'][rbL.indexOf(rbD)]||'α',rb=rbD,po=S.views[rb.vi],bs=!rbS,cT=bs?'#2f9a72':'#d9731a',cG=bs?'#6fb593':'#a4a9b6',cL=bs?'#1f6e4f':null,kw=bs?0.8:1,QR=md=>{const sx=S.ext.xL;return md==='pv'?[x0,sx,0,z1]:md==='po'?[x0,sx,z0,0]:[sx,x1,0,z1];},XL=(l,R)=>{let t0=-1e9,t1=1e9;const d=[l[1].x-l[0].x,l[1].y-l[0].y],p=[l[0].x,l[0].y];for(let k=0;k<2;k++){const lo=R[2*k],hi=R[2*k+1];if(Math.abs(d[k])<1e-12){if(p[k]<lo||p[k]>hi)return null;}else{let a=(lo-p[k])/d[k],b=(hi-p[k])/d[k];if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b);}}return t0<t1?[V(p[0]+d[0]*t0,p[1]+d[1]*t0,0),V(p[0]+d[0]*t1,p[1]+d[1]*t1,0)]:null;};ctx.save();ctx.lineJoin='round';
+    PH('tr');let w0=1e9,w1=-1e9;rb.P0.forEach(P=>{const q=P.clone().sub(rb.p0).dot(rb.u);w0=Math.min(w0,q);w1=Math.max(w1,q);});
     if(!state.hidePl){let a=rb.s0.clone().addScaledVector(rb.su,-1e3),b=rb.s0.clone().addScaledVector(rb.su,1e3);{const q=XL([a,b],QR(rb.mode));if(q){a=q[0];b=q[1];}}ctx.strokeStyle=cT;ctx.lineWidth=2*kw*lk;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(X(a.x),Y(a.y));ctx.lineTo(X(b.x),Y(b.y));ctx.stroke();   // cerniera: traccia del piano sul piano di appoggio
       if(!sh.traces||bs)trLab.push({col:cL,nm:trSym(rb.hk,gl),ax:X(a.x),ay:Y(a.y),bx:X(b.x),by:Y(b.y),f:big?12:9});}
-    if(sh.rays&&!rb.ex.length){   // come si trovano i punti: perpendicolare alla traccia dal punto in pianta, triangolo di ribaltamento (cateti: distanza dalla traccia e quota) e arco di centro il piede sulla traccia
+    PH('rabrays');if(sh.rays&&!rb.ex.length){   // come si trovano i punti: perpendicolare alla traccia dal punto in pianta, triangolo di ribaltamento (cateti: distanza dalla traccia e quota) e arco di centro il piede sulla traccia
       const n=rb.P0.length;ctx.lineWidth=0.6*lk;ctx.strokeStyle=cG;ctx.setLineDash([4*lk,3*lk]);
       rb.idx.forEach((ix,i)=>{const a=po.sh[ix],b=rb.Pf[i];ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b.x),Y(b.y));ctx.stroke();});
       if(rb.cq&&rb.O){ctx.save();clipSheet();ctx.lineWidth=0.6*lk;ctx.strokeStyle=cG;   // costruzione: dal punto sul piano di appoggio alla traccia, arco di centro O, parallela alla cerniera
@@ -3505,17 +3612,17 @@ function drawSheet(ctx,w,h,S,big){
           ctx.beginPath();ctx.arc(X(O.x),Y(O.y),R*sc,a0,a0+dA,dA<0);ctx.stroke();}
         ctx.restore();}
       ctx.setLineDash([]);}
-    if(!state.hidePl){const L=rbExtLines(rb);if(L){L.c=XL(L.c,QR(L.key))||L.c;L.f=XL(L.f,QR(rb.mode))||L.f;   // traccia sul piano di appoggio e traccia ribaltata, per intero (anche fuori dal poligono del piano)
+    PH('tr');if(!state.hidePl){const L=rbExtLines(rb);if(L){L.c=XL(L.c,QR(L.key))||L.c;L.f=XL(L.f,QR(rb.mode))||L.f;   // traccia sul piano di appoggio e traccia ribaltata, per intero (anche fuori dal poligono del piano)
       ctx.save();clipSheet();ctx.strokeStyle=cT;ctx.setLineDash([]);
       [[L.c,2,trSym(L.key,gl),!S.ex.tr.some(o=>o.key===L.key)],[L.f,1.8,rbSym(trSym(L.key,gl)),!(rb.trs||[]).some(t=>t.key===L.key)]].forEach(([l,lw,nm,lab])=>{
-        ctx.lineWidth=lw*kw*lk;ctx.beginPath();ctx.moveTo(X(l[0].x),Y(l[0].y));ctx.lineTo(X(l[1].x),Y(l[1].y));ctx.stroke();
-        if(lab){const q=clipSeg(X(l[0].x),Y(l[0].y),X(l[1].x),Y(l[1].y));if(q)trLab.push({col:cL,nm,ax:q[0],ay:q[1],bx:q[2],by:q[3],f:big?12:9,ts:lw>1.9?null:[0.6,0.45,0.75,0.3,0.9,0.15]});}});
+        PH(lw>1.9?'tr':'trf');ctx.lineWidth=lw*kw*lk;ctx.beginPath();ctx.moveTo(X(l[0].x),Y(l[0].y));ctx.lineTo(X(l[1].x),Y(l[1].y));ctx.stroke();
+        if(lab){const q=clipSeg(X(l[0].x),Y(l[0].y),X(l[1].x),Y(l[1].y));if(q)trLab.push({col:cL,nm,ax:q[0],ay:q[1],bx:q[2],by:q[3],f:big?12:9,k:lw>1.9?'tr':'trf',ts:lw>1.9?null:[0.6,0.45,0.75,0.3,0.9,0.15]});}});
       ctx.restore();}}
-    if(!state.hidePl)(rb.trs||[]).forEach(t=>{   // tracce del piano di taglio sugli altri due piani, ribaltate: (α′), (α″), (α‴) — partono dal punto in cui le tracce si incontrano sulla cerniera
+    PH('trf');if(!state.hidePl)(rb.trs||[]).forEach(t=>{   // tracce del piano di taglio sugli altri due piani, ribaltate: (α′), (α″), (α‴) — partono dal punto in cui le tracce si incontrano sulla cerniera
       const q=clipSeg(X(t.a.x),Y(t.a.y),X(t.b.x),Y(t.b.y));if(!q)return;const ca=[q[0],q[1]],cb=[q[2],q[3]];
       ctx.strokeStyle='#d9731a';ctx.lineWidth=1.8*lk;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(ca[0],ca[1]);ctx.lineTo(cb[0],cb[1]);ctx.stroke();
-      trLab.push({col:cL,nm:rbSym(trSym(t.key,gl)),ax:ca[0],ay:ca[1],bx:cb[0],by:cb[1],f:big?12:9,ts:[0.6,0.45,0.75,0.3,0.9,0.15]});});
-    ctx.beginPath();rb.Pf.forEach((P,i)=>{i?ctx.lineTo(X(P.x),Y(P.y)):ctx.moveTo(X(P.x),Y(P.y));});ctx.closePath();
+      trLab.push({col:cL,k:'trf',nm:rbSym(trSym(t.key,gl)),ax:ca[0],ay:ca[1],bx:cb[0],by:cb[1],f:big?12:9,ts:[0.6,0.45,0.75,0.3,0.9,0.15]});});
+    PH('rab');ctx.beginPath();rb.Pf.forEach((P,i)=>{i?ctx.lineTo(X(P.x),Y(P.y)):ctx.moveTo(X(P.x),Y(P.y));});ctx.closePath();
     ctx.fillStyle=bs?'rgba(47,154,114,0.13)':'rgba(233,149,58,0.55)';ctx.fill();ctx.strokeStyle=bs?'#2f9a72':'#8a4a0c';ctx.lineWidth=(bs?1.2:1.8)*lk;ctx.stroke();
     rb.ex.forEach(e=>{ctx.beginPath();e.Pf.forEach((P,i)=>{i?ctx.lineTo(X(P.x),Y(P.y)):ctx.moveTo(X(P.x),Y(P.y));});ctx.closePath();ctx.fill();ctx.stroke();});
     {let cx=0,cy=0;rb.Pf.forEach(P=>{cx+=P.x;cy+=P.y;});cx=X(cx/rb.Pf.length);cy=Y(cy/rb.Pf.length);const t=rbSym(gl),fs=(LPs||(big?13:10))*ZF;if(zHide)cx=NaN;
@@ -3528,7 +3635,7 @@ function drawSheet(ctx,w,h,S,big){
     ctx.restore();
     rb.Pf.forEach(P=>addBox(X(P.x)-3,Y(P.y)-3,6,6));}
   // nomi delle tracce: primo posto libero lungo la traccia, senza coprire nomi dei piani, linea di terra o altre scritte
-  trLab.forEach(o=>{if(tiny)return;if(LPs)o.f=LPs;o.f*=ZF;if(ZF<1&&o.f<6.5)return;ctx.font='600 '+o.f+'px '+FSANS;ctx.textAlign='left';
+  trLab.forEach(o=>{PH(o.k||'tr');if(tiny)return;if(LPs)o.f=LPs;o.f*=ZF;if(ZF<1&&o.f<6.5)return;ctx.font='600 '+o.f+'px '+FSANS;ctx.textAlign='left';
     const tw=ctx.measureText(o.nm).width,ovl=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;let best=null;
     outer:for(const t of (o.ts||[0.92,0.8,0.68,0.56,0.44,0.32,0.2,0.08]))for(const dy of [-5*lk,o.f+4*lk]){
       const cx=o.ax+(o.bx-o.ax)*t,cy=o.ay+(o.by-o.ay)*t+dy,bx={x:cx-tw/2,y:cy-o.f,w:tw,h:o.f+2};
@@ -3536,7 +3643,7 @@ function drawSheet(ctx,w,h,S,big){
       if(!boxes.some(q=>ovl(bx,q))){best={x:bx.x,y:cy};break outer;}}
     if(best){ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(o.nm,best.x,best.y);ctx.fillStyle=o.col||'#b5560c';ctx.fillText(o.nm,best.x,best.y);addBox(best.x,best.y-o.f,tw,o.f+2);}});
   // lettere dei vertici: vicino al punto, fuori dalla figura, senza toccare le linee né altre scritte; coincidenti con ≡
-  const SNU=secNums(S,rbS);
+  PH('paper');const SNU=secNums(S,rbS);
   if(sh.letters&&(hasLetters()||SNU.length)){
     const nG=S.views.reduce((t,_,vi)=>t+vGroups(S,vi).length,0),LP=sheetLblPx(SP);
     const fs=(LP||(big?13:(nG>22?8:nG>16?9:10)))*ZF,gap=(LP?sheetLblGap(LP):(big?4:3))*ZF,pr=(LP?Math.max(1.2,LP*0.22):(big?3.2:2.2))*ZF;
@@ -3545,12 +3652,13 @@ function drawSheet(ctx,w,h,S,big){
       v.ed.forEach(e=>{if(!e.draw||!(e.visible||sh.hidden))return;const a=P2(v.sh[e.a]),b=P2(v.sh[e.b]);segs.push([a[0],a[1],b[0],b[1],100]);});
       S.faces.forEach((f,fi)=>{if(v.fr[fi])polys.push(f.idx.map(j=>P2(v.sh[j])));});
       if(state.cut&&sh.traces&&!state.hidePl){const t=S.ex.tr.find(o=>o.key===v.key);if(t){const a=shPt(v.key,t.a),b=shPt(v.key,t.b);segs.push([X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),100]);}}
-      vGroups(S,vi).forEach(g=>{const p=P2(v.sh[g.i]);items.push({text:g.text,px:p[0],py:p[1],col:'#a3224f'});});});
-    if(SNU.length)S.views.forEach((v,vi)=>secNumGroups(S,vi,SNU).forEach(g=>{const p=P2(v.sh[g.i]);items.push({text:g.text,px:p[0],py:p[1],col:'#a3224f',free:1});}));
+      vGroups(S,vi).forEach(g=>{const p=P2(v.sh[g.i]);items.push({key:v.key,text:g.text,px:p[0],py:p[1],col:'#a3224f'});});});
+    if(SNU.length)S.views.forEach((v,vi)=>secNumGroups(S,vi,SNU).forEach(g=>{const p=P2(v.sh[g.i]);items.push({key:'pts',text:g.text,px:p[0],py:p[1],col:'#a3224f',free:1});}));
     if(sh.rays&&sh.image)solid.rayV.forEach(ix=>{const a=P2(S.views[0].sh[ix]),b=P2(S.views[1].sh[ix]),c=P2(S.views[2].sh[ix]);segs.push([a[0],a[1],b[0],b[1],4],[a[0],a[1],c[0],c[1],4]);if(b[1]>Y(0)+0.5){const xa=X(S.ext.xL);segs.push([b[0],b[1],xa,b[1],4],[c[0],Y(0),c[0],c[1],4]);}});
     if(rbS){const rb=S.ex.rab,F=rb.Pf.map(P=>[X(P.x),Y(P.y)]);polys.push(F);F.forEach((p,i)=>{const r=F[(i+1)%F.length];segs.push([p[0],p[1],r[0],r[1],100]);});
-      lblSet().forEach(o=>{const i=rb.idx.indexOf(o.ix);if(i<0)return;items.push({text:rbSym(LC(o.ch)),px:F[i][0],py:F[i][1],col:'#a3224f'});});SNU.forEach(o=>{const i=rb.idx.indexOf(o.ix);if(i<0)return;items.push({text:rbSym(o.ch),px:F[i][0],py:F[i][1],col:'#a3224f'});});}
-    SHI.forEach(it=>items.push(it));
+      lblSet().forEach(o=>{const i=rb.idx.indexOf(o.ix);if(i<0)return;items.push({key:'rab',text:rbSym(LC(o.ch)),px:F[i][0],py:F[i][1],col:'#a3224f'});});SNU.forEach(o=>{const i=rb.idx.indexOf(o.ix);if(i<0)return;items.push({key:'rab',text:rbSym(o.ch),px:F[i][0],py:F[i][1],col:'#a3224f'});});}
+    SHI.forEach(it=>items.push(Object.assign({key:'misc'},it)));
+    if(SEQ.act){const k=items.filter(it=>seqVis(it.key)>0);items.length=0;items.push(...k);}
     items.forEach(it=>boxes.push({x:it.px-pr,y:it.py-pr,w:2*pr,h:2*pr}));
     ctx.font='600 '+fs+'px "IBM Plex Mono",monospace';ctx.textBaseline='alphabetic';ctx.setLineDash([]);
     lblPlace(ctx,items,{fs,gap,segs,polys,boxes,w,h});
@@ -3569,7 +3677,7 @@ function perspExtras0(S,upF){
   const so=[Ex,up?Ez+D:Ez-D],vps=[];
   const RBv=!state.cut&&(state.solid==='cilindro'||state.solid==='cono'||state.solid==='fig_cerchio');   /* solidi di rotazione: le fughe sono quelle del quadrato circoscritto, che ruota con il punto di vista */
   if(state.solid!=='sfera')S.vps.forEach((p,i)=>{if(RBv&&i!==2)return;if(p&&Math.abs(p.x)<=60&&p.z<=60&&p.z>=-40&&vps.length<3)vps.push({x:p.x,z:p.z,t:tx('vpPre')+AXN[i].toLowerCase()});});
-  if(vps.length<2&&!RBv){const o=[{x:Ex+D,z:Ez,t:'D'},{x:Ex-D,z:Ez,t:'D′'}];vps.push(...o);}   // fuga frontale: punto principale e punti di distanza
+  const FRD=vps.length<2&&!RBv;if(FRD){const o=[{x:Ex+D,z:Ez,t:'D'},{x:Ex-D,z:Ez,t:'D′'}];vps.push(...o);}   // fuga frontale: punto principale e punti di distanza
   const pts=[[Ex,0],[Ex,Ez],so];vps.forEach(p=>pts.push([p.x,p.z]));
   // pianta ribaltata sul quadro intorno alla linea di terra (ciò che sta dietro il quadro va sotto la LT) e metodo delle tracce:
   // ogni spigolo orizzontale non parallelo al quadro incontra il quadro nella traccia T (sulla verticale della traccia della sua pianta sulla LT, all'altezza dello spigolo); la sua immagine è la retta da T al punto di fuga
@@ -3587,8 +3695,32 @@ function perspExtras0(S,upF){
     if(Math.abs(u.z)>1e-4&&!S.vps.some(p=>p&&Math.abs(p.x-F[0])<1e-3&&Math.abs(p.z-F[1])<1e-3))return;   // spigoli inclinati: solo quelli paralleli agli assi del solido (con un punto di fuga principale, come nella prospettiva a tre punti di fuga)
     const k=key(xT,zT,F[0]);if(seen.has('c'+k))return;seen.add('c'+k);const nP=Math.abs(A.y)<Math.abs(B.y)?A:B;
     cons.push({T:[xT,zT],F,pn:[nP.x,-nP.y],P3:nP.clone(),T3:V(xT,0,zT)});});
-  const plc=[],plp=[];   // sfera: quadrato circoscritto in pianta (cubo), mediane, diagonali e gli otto punti; gli spigoli orizzontali del cubo danno le tracce
-  if(state.solid==='sfera'&&typeof SPH_CUBE!=='undefined'&&SPH_CUBE){const Q=SPH_CUBE,at=(a,b,c2)=>Q.c.clone().addScaledVector(Q.E[0],a*Q.r).addScaledVector(Q.E[1],b*Q.r).addScaledVector(Q.E[2],c2*Q.r),pp=P=>[P.x,-P.y];
+  const plc=[],plp=[];let SPHD=null;const SPHN=state.solid==='sfera'&&!S.tilt&&!state.lab&&typeof SPH_CUBE!=='undefined'&&SPH_CUBE&&SPH_CUBE.c.y-SPH_CUBE.r+D>0.05;
+  if(SPHN){   /* sfera: sezioni orizzontali (equatore e due paralleli), ciascuna nel suo quadrato con i lati paralleli e perpendicolari al quadro; contorno come inviluppo */
+    const c0=SPH_CUBE.c,r0=SPH_CUBE.r,sd=Math.SQRT1_2,imgP=(x,y,z)=>[Ex+D*(x-Ex)/(y+D),Ez+D*(z-Ez)/(y+D)],secs=[],pp=(x,y)=>[x,-y],x0=c0.x,y0=c0.y;
+    [0,0.6,-0.6].forEach((h,i)=>{const z=c0.z+h*r0,rho=r0*Math.sqrt(1-h*h),sq=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>[x0+a*rho,y0+b*rho]),ell=[];
+      for(let k=0;k<=64;k++){const t=2*Math.PI*k/64;ell.push(imgP(x0+rho*Math.cos(t),y0+rho*Math.sin(t),z));}
+      if(i>0)for(let k=0;k<64;k++){const a=2*Math.PI*k/64,b=2*Math.PI*(k+1)/64;plc.push([pp(x0+rho*Math.cos(a),y0+rho*Math.sin(a)),pp(x0+rho*Math.cos(b),y0+rho*Math.sin(b))]);}
+      sq.forEach((p,k)=>{const q=sq[(k+1)%4];plc.push([pp(p[0],p[1]),pp(q[0],q[1])]);});
+      plc.push([pp(x0-rho,y0),pp(x0+rho,y0)],[pp(x0,y0-rho),pp(x0,y0+rho)],[pp(sq[0][0],sq[0][1]),pp(sq[2][0],sq[2][1])],[pp(sq[1][0],sq[1][1]),pp(sq[3][0],sq[3][1])]);
+      const P8=[[1,0],[0,1],[-1,0],[0,-1],[sd,sd],[-sd,sd],[-sd,-sd],[sd,-sd]];P8.forEach(([a,b])=>plp.push(pp(x0+a*rho,y0+b*rho)));
+      const nY=y0-rho,addC=(xT,F,nx,ny)=>{if(Math.abs(xT-Ex)>lim)return;const k=key(xT,z,F[0]);if(seen.has('c'+k))return;seen.add('c'+k);cons.push({T:[xT,z],F,pn:[nx,-ny],P3:V(nx,ny,z),T3:V(xT,0,z)});};
+      [x0-rho,x0,x0+rho].forEach(x=>addC(x,[Ex,Ez],x,nY));
+      addC((x0-rho)-(y0-rho),[Ex+D,Ez],x0-rho,y0-rho);addC((x0+rho)+(y0-rho),[Ex-D,Ez],x0+rho,y0-rho);
+      secs.push({ell,p8:P8.map(([a,b])=>imgP(x0+a*rho,y0+b*rho,z)),sqi:sq.map(p=>imgP(p[0],p[1],z)),z,rho});ell.forEach(p=>pts.push(p));});
+    {const xs=cons.map(c=>c.T[0]).concat([x0-r0,x0+r0]),xp=Math.min(...xs)-1.6*r0,xr=Math.max(...xs);pts.push([xp-1.9*r0,0],[xp+1.4*r0,c0.z+1.5*r0]);
+      SPHD={secs,prof:{xp,xr,cz:c0.z,r:r0,lv:[0,0.6,-0.6].map(h=>({z:c0.z+h*r0,rho:r0*Math.sqrt(1-h*h)}))}};}
+    SPHD=SPHD||{secs};if(!vps.some(p=>Math.abs(p.x-Ex)<1e-3&&Math.abs(p.z-Ez)<1e-3))vps.unshift({x:Ex,z:Ez,t:'P'});}
+  if(FRD&&!RB&&!state.lab&&state.solid!=='sfera'&&W.length>=4){let zm=1e9;W.forEach(P=>{zm=Math.min(zm,P.z);});const Bs=W.filter(P=>Math.abs(P.z-zm)<1e-4),pr=[];
+    if(Bs.length===4){for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pr.push([Bs[i],Bs[j],Bs[i].distanceTo(Bs[j])]);pr.sort((a,b)=>b[2]-a[2]);
+      pr.slice(0,2).forEach(([A,B])=>{const u=B.clone().sub(A).normalize();if(Math.abs(u.y)<0.02)return;if(u.y<0)u.negate();
+        const xT=A.x-u.x*A.y/u.y,zT=A.z-u.z*A.y/u.y,F=[Ex+D*u.x/u.y,Ez+D*u.z/u.y];
+        if(Math.abs(Math.abs(F[0]-Ex)-D)>1e-3||Math.abs(F[1]-Ez)>1e-3)return;   /* solo le diagonali di un quadrato: fuga nei punti di distanza */
+        if(Math.abs(xT-Ex)>lim||Math.abs(zT)>lim)return;
+        const nP=Math.abs(A.y)<Math.abs(B.y)?A:B,k=key(xT,zT,F[0]);if(seen.has('c'+k))return;seen.add('c'+k);
+        cons.push({T:[xT,zT],F,pn:[nP.x,-nP.y],P3:nP.clone(),T3:V(xT,0,zT)});plc.push([[A.x,-A.y],[B.x,-B.y]]);});}}
+  // sfera: quadrato circoscritto in pianta (cubo), mediane, diagonali e gli otto punti; gli spigoli orizzontali del cubo danno le tracce
+  if(state.solid==='sfera'&&typeof SPH_CUBE!=='undefined'&&SPH_CUBE&&!SPHN){const Q=SPH_CUBE,at=(a,b,c2)=>Q.c.clone().addScaledVector(Q.E[0],a*Q.r).addScaledVector(Q.E[1],b*Q.r).addScaledVector(Q.E[2],c2*Q.r),pp=P=>[P.x,-P.y];
     const K=[];for(const s of[-1,1])for(const u of[-1,1])for(const v of[-1,1])K.push([s,u,v]);
     K.forEach(pk=>[0,1,2].forEach(i=>{if(pk[i]!==-1)return;const qk=pk.slice();qk[i]=1;const A=at(...pk),B=at(...qk);
       const a=pp(A),b=pp(B);if(Math.hypot(a[0]-b[0],a[1]-b[1])>1e-4){const k=key(Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1]));if(!seen.has('q'+k)){seen.add('q'+k);plc.push([a,b]);}}
@@ -3652,13 +3784,25 @@ function perspExtras0(S,upF){
       const fsT=[];cons.forEach(c=>{const F3=V(c.F[0],0,c.F[1]);if(fsT.some(f=>f.F.distanceTo(F3)<1e-3))return;const vp=vps.find(p=>Math.abs(p.x-c.F[0])<1e-3&&Math.abs(p.z-c.F[1])<1e-3);fsT.push({F:F3,t:vp?vp.t:''});});
       G.tilt={pr,pn,eye,R3,Fh3,PP3,prof,plan,tr,fs:fsT,LTd};}
     return G;})();fs.forEach(f=>pts.push(f));cons.forEach(c=>pts.push(c.T));
-  let ltZ=0,loZ=Ez;
+  let ltZ=0,loZ=Ez,TF=null;
   if(S.tilt&&pil.tilt){const T=pil.tilt,Gm=S.G,wz=P=>P.clone().applyMatrix4(Gm).z,z0=wz(V(0,0,0)),dz=wz(V(0,0,1))-z0;if(Math.abs(dz)>1e-6)ltZ=-z0/dz;
     if(T.R3){loZ=T.R3.z;const dd=T.eye.distanceTo(T.R3);so[1]=up?loZ+dd:loZ-dd;}   // punto di vista ribaltato intorno alla linea d'orizzonte
     pts.push([Ex,ltZ],[Ex,loZ]);}
+  if(S.tilt&&pil.tilt){const T=pil.tilt,LD=T.LTd,q0=T.pr(V(0,0,ltZ)),q1=T.pr(V(0,0,ltZ+1)),ql=Math.hypot(q1[0]-q0[0],q1[1]-q0[1])||1,ca=(q1[0]-q0[0])/ql,cb=(q1[1]-q0[1])/ql;
+    /* profilo ruotato intorno a Fz finché il quadro è verticale: le quote sul quadro si leggono in orizzontale sul foglio; la pianta si ribalta sotto la LT, con le x invariate */
+    const rot=p=>{const du=p[0]-LD,h=p[1];return[cb*du-ca*h,ca*du+cb*h];},fold=p=>[p[1],ltZ-(LD-p[0])];
+    const prof=T.prof.map(s=>[rot(s[0]),rot(s[1]),s[2]]),eyeR=rot(T.pr(T.eye)),trq=T.tr.map((o,k)=>({i:o.i,h:o.h,v:o.v,P:rot(T.pr(o.P)),Th:rot(T.pr(o.T))[1],Pp:fold(T.pn(o.P)),Tp:fold(T.pn(o.T)),Ts:cons[k].T}));
+    const us=[eyeR[0]];prof.forEach(s=>{us.push(s[0][0],s[1][0]);});const uMax=Math.max.apply(null,us),uMin=Math.min.apply(null,us);
+    const du=[T.pr(T.eye)[0]-LD];T.prof.forEach(s=>{du.push(s[0][0]-LD,s[1][0]-LD);});const dMin=Math.min.apply(null,du)-1,dMax=Math.max.apply(null,du)+1;
+    let mx=1e9;pts.forEach(q=>{mx=Math.min(mx,q[0]);});const xq=mx-1.5-uMax,sh=q=>[xq+q[0],ltZ+q[1]];
+    const plan=T.plan.map(s=>[fold(s[0]),fold(s[1]),s[2]]),eyeP=fold(T.pn(T.eye)),fsT=T.fs.map(f=>({t:f.t,F:[f.F.x,f.F.z],q:[xq,f.F.z],hz:!!T.R3&&Math.abs(f.F.z-T.R3.z)<1e-3,pl:fold(T.pn(f.F))}));
+    TF={xq,x0:xq+uMin,prof:prof.map(s=>[sh(s[0]),sh(s[1]),s[2]]),eye:sh(eyeR),fs:fsT,plan,eyeP,pp:[xq,Ez],g:[[xq+cb*dMin,ltZ+ca*dMin],[xq+cb*dMax,ltZ+ca*dMax]],
+      tr:trq.map(o=>({i:o.i,h:o.h,v:o.v,P:sh(o.P),Q:[xq,ltZ+o.Th],Pp:o.Pp,Tp:o.Tp,Ts:o.Ts}))};
+    let top=ltZ;TF.prof.forEach(s=>{top=Math.max(top,s[0][1],s[1][1]);});TF.tr.forEach(o=>{top=Math.max(top,o.Q[1]);});TF.top=top;
+    TF.prof.forEach(s=>pts.push(s[0],s[1]));pts.push(TF.eye,[TF.x0,TF.g[0][1]],TF.g[0],TF.g[1],[xq,top]);plan.forEach(s=>pts.push(s[0],s[1]));pts.push(eyeP);fsT.forEach(f=>pts.push(f.pl));TF.tr.forEach(o=>pts.push(o.Tp));}
   if(RBH)pts.push(RBH.T,RBH.H);if(RBK.length&&!vps.some(p=>Math.abs(p.x-Ex)<1e-3&&Math.abs(p.z-Ez)<1e-3)&&cons.some(c=>Math.abs(c.F[0]-Ex)<1e-3&&Math.abs(c.F[1]-Ez)<1e-3))vps.push({x:Ex,z:Ez,t:'F3'});   /* le perpendicolari al quadro vanno nel punto principale */
   const plt=RBT.map(o=>{const r=o.S.distanceTo(o.T),d=o.X.clone().sub(o.T),L=d.length(),k=Math.min(L,1.5*(RBQ[0]?RBQ[0][0].distanceTo(RBQ[0][1])/2:r)),B=o.T.clone().addScaledVector(d,k/Math.max(L,1e-9));return{a:[o.T.x,-o.T.y],b:[B.x,-B.y]};});   /* in pianta ribaltata solo un tratto della tangente, verso X */
-  return{Ex,Ez,so,vps,pts,pl,cons,trs,fs,planOff,pil,tilt:!!S.tilt,ltZ,loZ,plc,plp,plt,hm:RBH,tk:RBK};}
+  return{Ex,Ez,so,vps,pts,pl,cons,trs,fs,planOff,pil,tilt:!!S.tilt,ltZ,loZ,plc,plp,plt,hm:RBH,tk:RBK,sph:SPHD,tf:TF};}
 function perspExtrasDraw(ctx,PX,X,Y,w,h,lk,big){
   ctx.save();ctx.lineCap='round';const SP=sheetPaper(w,h,big),F='"IBM Plex Sans","Noto Sans SC",sans-serif',fs=big?11:8.5;
   if(SP){ctx.beginPath();ctx.rect(SP.fx,SP.fy,SP.fw,SP.fh);ctx.clip();}
@@ -3667,32 +3811,68 @@ function perspExtrasDraw(ctx,PX,X,Y,w,h,lk,big){
   ctx.font='500 '+fs+'px '+F;ctx.textBaseline='alphabetic';ctx.setLineDash([]);
   // linee di costruzione: leggere
   ctx.strokeStyle=CO;ctx.lineWidth=CW;
-  (PX.cons||[]).forEach(c=>{if(PX.tilt){ln(c.T,c.F);return;}if(!PX.planOff)ln(c.pn,[c.T[0],0]);if(Math.abs(c.T[1])>1e-6)ln([c.T[0],0],c.T);ln(c.T,c.F);});   /* quadro inclinato: dalla traccia sul quadro al punto di fuga */   // pianta → traccia sulla LT → altezza → punto di fuga
-  const fsAll=(PX.fs||[]).filter(f=>Math.abs(f[1]-PX.loZ)<1e-3);   /* visuali dal punto di vista ribaltato: solo verso i punti di fuga sulla linea d'orizzonte */PX.vps.forEach(p=>{if(Math.abs(p.z-PX.loZ)<1e-3&&!fsAll.some(f=>Math.abs(f[0]-p.x)<1e-3))fsAll.push([p.x,p.z]);});
-  fsAll.forEach(f=>ln(PX.so,f));   // visuali dal punto di vista ribaltato, parallele alle direzioni della pianta
-  ln(PX.so,[PX.Ex,PX.ltZ]);   // dal punto di vista ribaltato al punto principale e alla linea di terra
-  ctx.strokeStyle='#14161c';ctx.lineWidth=1.1*lk;ln([-1e4,PX.ltZ],[1e4,PX.ltZ]);   // linea di terra (col quadro inclinato: dove il quadro incontra il terreno)
+  PH('tr');(PX.cons||[]).forEach(c=>{if(PX.tilt){ln(c.T,c.F);return;}if(!PX.planOff)ln(c.pn,[c.T[0],0]);});PH('al');(PX.cons||[]).forEach(c=>{if(PX.tilt)return;if(Math.abs(c.T[1])>1e-6)ln([c.T[0],0],c.T);});PH('fug');(PX.cons||[]).forEach(c=>{ln(c.T,c.F);});   /* quadro inclinato: dalla traccia sul quadro al punto di fuga */   // pianta → traccia sulla LT → altezza → punto di fuga
+  const fsAll=(PX.fs||[]).filter(f=>Math.abs(f[1]-PX.loZ)<1e-3);   /* visuali dal punto di vista ribaltato: solo verso i punti di fuga sulla linea d'orizzonte */const vpU=p=>PX.tilt||!(PX.cons&&PX.cons.length)||/^(D|P)/.test(p.t)||PX.cons.some(c=>Math.abs(c.F[0]-p.x)<1e-3&&Math.abs(c.F[1]-p.z)<1e-3);PX.vps.forEach(p=>{if(vpU(p)&&Math.abs(p.z-PX.loZ)<1e-3&&!fsAll.some(f=>Math.abs(f[0]-p.x)<1e-3))fsAll.push([p.x,p.z]);});
+  PH('vis');fsAll.forEach(f=>ln(PX.so,f));   // visuali dal punto di vista ribaltato, parallele alle direzioni della pianta
+  if(PX.sph&&PX.sph.prof){const OR_='#d9731a',P=PX.sph.prof,sc_=X(1)-X(0),tl=(t,x,z,dx,dy,col)=>{ctx.save();ctx.font='600 '+(fs*0.95)+'px "IBM Plex Mono",monospace';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.fillStyle=col||'#3d55b0';ctx.strokeText(t,X(x)+dx*lk,Y(z)+dy*lk);ctx.fillText(t,X(x)+dx*lk,Y(z)+dy*lk);ctx.restore();};
+    PH('plan');ctx.save();ctx.setLineDash([]);ctx.strokeStyle='#3d55b0';ctx.lineWidth=1.5*lk;ctx.beginPath();ctx.arc(X(P.xp),Y(P.cz),P.r*sc_,0,6.2832);ctx.stroke();
+    ctx.strokeStyle=CO;ctx.lineWidth=CW;ctx.setLineDash([8*lk,3*lk,2*lk,3*lk]);ln([P.xp,0],[P.xp,P.cz+1.25*P.r]);ctx.setLineDash([]);
+    ctx.fillStyle='#3d55b0';ctx.beginPath();ctx.arc(X(P.xp),Y(P.cz),2.4*lk,0,6.2832);ctx.fill();tl('profilo',P.xp-P.r,P.cz+1.3*P.r,0,-2,'#5b616e');
+    const nm=['E','1','2'];P.lv.forEach((l,i)=>{ctx.strokeStyle=CO;ctx.lineWidth=CW;ctx.setLineDash([5*lk,3*lk]);ln([P.xp-1.3*P.r,l.z],[P.xp+1.3*P.r,l.z]);ctx.setLineDash([]);
+      ctx.strokeStyle=OR_;ctx.lineWidth=2.2*lk;ln([P.xp-l.rho,l.z],[P.xp+l.rho,l.z]);tl(nm[i],P.xp+1.3*P.r,l.z,4,4);tl(i?'ρ'+i:'r',P.xp+l.rho*0.35,l.z,0,-4,OR_);
+      ctx.strokeStyle='#8a90a0';ctx.lineWidth=0.7*lk;ln([P.xp-1.6*P.r,l.z],[P.xp-1.4*P.r,l.z]);tl(it(l.z/M*MOD_U,1),P.xp-1.6*P.r,l.z,-26,4,'#6b7280');});
+    ctx.strokeStyle='#8a90a0';ctx.lineWidth=0.7*lk;ln([P.xp-1.5*P.r,0],[P.xp-1.5*P.r,P.cz+P.r]);ctx.restore();
+    PH('al');ctx.save();ctx.strokeStyle=CO;ctx.lineWidth=0.6*lk;ctx.setLineDash([2*lk,4*lk]);P.lv.forEach(l=>ln([P.xp+1.3*P.r,l.z],[P.xr,l.z]));ctx.restore();}
+  if(PX.sph){PH('fug');PX.sph.secs.forEach(s=>{ctx.strokeStyle=CO;ctx.lineWidth=CW;ctx.setLineDash([5*lk,3*lk]);ctx.beginPath();s.sqi.forEach((p,k)=>{k?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]));});ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle='#3d55b0';ctx.lineWidth=1.2*lk;ctx.beginPath();s.ell.forEach((p,k)=>{k?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]));});ctx.stroke();
+      ctx.fillStyle='#c8401a';s.p8.forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),2.3*lk,0,6.2832);ctx.fill();});});}
+  PH('o');ln(PX.so,[PX.Ex,PX.ltZ]);   // dal punto di vista ribaltato al punto principale e alla linea di terra
+  PH('lt');ctx.strokeStyle='#14161c';ctx.lineWidth=1.1*lk;ln([-1e4,PX.ltZ],[1e4,PX.ltZ]);   // linea di terra (col quadro inclinato: dove il quadro incontra il terreno)
   ctx.fillStyle='#14161c';ctx.textAlign='left';ctx.fillText(tx(big?'lb.LT':'ltAbbr'),x0+4,Y(PX.ltZ)-3*lk);
-  ctx.strokeStyle=PUR;ctx.lineWidth=0.8*lk;ctx.setLineDash([6*lk,3*lk]);ln([-1e4,PX.loZ],[1e4,PX.loZ]);ctx.setLineDash([]);   // linea d'orizzonte (col quadro inclinato passa per le fughe delle orizzontali, non per il punto principale)
+  PH('lo');ctx.strokeStyle=PUR;ctx.lineWidth=1.1*lk;ctx.setLineDash([]);ln([-1e4,PX.loZ],[1e4,PX.loZ]);   // linea d'orizzonte (col quadro inclinato passa per le fughe delle orizzontali, non per il punto principale)
   ctx.fillStyle=PUR;ctx.fillText(tx(big?'lb.LO':'sh.hl'),x0+4,Y(PX.loZ)+fs+3*lk);
   // pianta ribaltata: è l'oggetto, tratto marcato
-  if(!PX.planOff&&PX.plc&&PX.plc.length){ctx.strokeStyle=CO;ctx.lineWidth=CW;ctx.setLineDash([5*lk,3*lk]);PX.plc.forEach(s=>ln(s[0],s[1]));ctx.setLineDash([]);ctx.fillStyle='#c8401a';(PX.plt||[]).forEach(o=>{ctx.save();ctx.strokeStyle='#c2410c';ctx.globalAlpha=0.7;ctx.lineWidth=0.9*lk;ctx.beginPath();ctx.moveTo(X(o.b[0]),Y(o.b[1]));ctx.lineTo(X(o.a[0]),Y(o.a[1]));ctx.stroke();ctx.restore();ctx.save();ctx.fillStyle='#c2410c';ctx.beginPath();ctx.arc(X(o.a[0]),Y(o.a[1]),2.4*lk,0,6.2832);ctx.fill();ctx.restore();});   /* tangenti dal punto X e punti di tangenza: le generatrici di contorno */
+  PH('plan');if(!PX.planOff&&PX.plc&&PX.plc.length){ctx.strokeStyle=CO;ctx.lineWidth=CW;ctx.setLineDash([5*lk,3*lk]);PX.plc.forEach(s=>ln(s[0],s[1]));ctx.setLineDash([]);ctx.fillStyle='#c8401a';(PX.plt||[]).forEach(o=>{ctx.save();ctx.strokeStyle='#c2410c';ctx.globalAlpha=0.7;ctx.lineWidth=0.9*lk;ctx.beginPath();ctx.moveTo(X(o.b[0]),Y(o.b[1]));ctx.lineTo(X(o.a[0]),Y(o.a[1]));ctx.stroke();ctx.restore();ctx.save();ctx.fillStyle='#c2410c';ctx.beginPath();ctx.arc(X(o.a[0]),Y(o.a[1]),2.4*lk,0,6.2832);ctx.fill();ctx.restore();});   /* tangenti dal punto X e punti di tangenza: le generatrici di contorno */
     PX.plp.forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),2.6*lk,0,6.2832);ctx.fill();});}   // sfera: quadrato circoscritto, mediane, diagonali e otto punti in pianta
   ctx.strokeStyle='#14161c';(PX.planOff?[]:PX.pl||[]).forEach(s=>{if(s.vis){ctx.setLineDash([]);ctx.lineWidth=1.6*lk;}else if(state.show.hidden){ctx.setLineDash([4*lk,3*lk]);ctx.lineWidth=0.9*lk;}else return;ln(s.a,s.b);});ctx.setLineDash([]);
-  const px=X(PX.Ex),pz=Y(PX.Ez),sx=X(PX.so[0]),sz=Y(PX.so[1]);
+  PH('lo');const px=X(PX.Ex),pz=Y(PX.Ez),sx=X(PX.so[0]),sz=Y(PX.so[1]);
   ctx.strokeStyle=PUR;ctx.lineWidth=1.1*lk;ctx.beginPath();ctx.moveTo(px-4*lk,pz);ctx.lineTo(px+4*lk,pz);ctx.moveTo(px,pz-4*lk);ctx.lineTo(px,pz+4*lk);ctx.stroke();   // punto principale
   const lab=(t,x,y,col)=>{ctx.font='600 '+fs+'px '+F;ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.fillStyle=col;ctx.strokeText(t,x,y);ctx.fillText(t,x,y);};
   const dot=(x,y,r,t,dx,dy,fill)=>{ctx.lineWidth=1.1*lk;ctx.strokeStyle=PUR;ctx.beginPath();ctx.arc(x,y,r*lk,0,6.2832);if(fill){ctx.fillStyle=PUR;ctx.fill();}else{ctx.fillStyle='#fff';ctx.fill();ctx.stroke();}if(t)lab(t,x+dx,y+dy,PUR);};
-  dot(sx,sz,3.2,rbSym('O'),6*lk,4*lk,false);   // punto di vista ribaltato
-  if(PX.hm){const m=PX.hm;ctx.save();ctx.setLineDash([]);ctx.strokeStyle=CO;ctx.lineWidth=CW;ln(m.H,m.F);ln(m.C,m.A);ctx.strokeStyle='#c2410c';ctx.lineWidth=1.3*lk;ln(m.T,m.H);ctx.beginPath();ctx.moveTo(X(m.H[0])-3*lk,Y(m.H[1]));ctx.lineTo(X(m.H[0])+3*lk,Y(m.H[1]));ctx.stroke();
+  PH('o');dot(sx,sz,3.2,rbSym('O'),6*lk,4*lk,false);   // punto di vista ribaltato
+  PH('al');if(PX.hm){const m=PX.hm;ctx.save();ctx.setLineDash([]);ctx.strokeStyle=CO;ctx.lineWidth=CW;ln(m.H,m.F);ln(m.C,m.A);ctx.strokeStyle='#c2410c';ctx.lineWidth=1.3*lk;ln(m.T,m.H);ctx.beginPath();ctx.moveTo(X(m.H[0])-3*lk,Y(m.H[1]));ctx.lineTo(X(m.H[0])+3*lk,Y(m.H[1]));ctx.stroke();
     ctx.font='600 '+fs+'px '+F;ctx.fillStyle='#c2410c';ctx.textAlign='left';ctx.fillText(tx('sh.hv'),X(m.T[0])+4*lk,(Y(m.T[1])+Y(m.H[1]))/2);ctx.restore();}   /* retta di misura delle altezze: altezza vera sulla traccia, poi verso la fuga */
   (PX.tk||[]).forEach(p=>{ctx.save();ctx.fillStyle='#c2410c';ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),2.6*lk,0,6.2832);ctx.fill();ctx.restore();});   /* punti di tangenza K′ e S′ */
-  PX.vps.forEach(p=>dot(X(p.x),Y(p.z),2.8,p.t,5*lk,-5*lk,true));
+  PH('vis');PX.vps.forEach(p=>vpU(p)&&dot(X(p.x),Y(p.z),2.8,p.t,5*lk,-5*lk,true));
   (PX.fs||[]).forEach(f=>{if(!PX.vps.some(p=>Math.abs(p.x-f[0])<1e-3&&Math.abs(p.z-f[1])<1e-3))dot(X(f[0]),Y(f[1]),2.4,'',0,0,true);});
-  if(!PX.tilt){const t=lang==='it'?'PT':'S',xx=X(PX.Ex),yy=Y(0);ctx.fillStyle='#14161c';ctx.beginPath();ctx.arc(xx,yy,2*lk,0,6.2832);ctx.fill();lab(t,xx+4*lk,yy-5*lk,'#14161c');}   // piede dell'osservatore sulla LT
-  if(PX.tilt){const seen=new Set();(PX.cons||[]).forEach(c=>{const i=PX.trs.findIndex(x=>Math.abs(x-c.T[0])<1e-3);if(i<0||seen.has(i))return;seen.add(i);const xx=X(c.T[0]),yy=Y(c.T[1]);ctx.fillStyle='#3d55b0';ctx.beginPath();ctx.arc(xx,yy,1.9*lk,0,6.2832);ctx.fill();lab('T'+(i+1),xx+4*lk,yy+11*lk,'#3d55b0');});}   /* quadro inclinato: tracce degli spigoli sul quadro */
+  PH('lt');if(!PX.tilt){const t=lang==='it'?'PT':'S',xx=X(PX.Ex),yy=Y(0);ctx.fillStyle='#14161c';ctx.beginPath();ctx.arc(xx,yy,2*lk,0,6.2832);ctx.fill();lab(t,xx+4*lk,yy-5*lk,'#14161c');}   // piede dell'osservatore sulla LT
+  PH('tr');if(PX.tilt){const seen=new Set();(PX.cons||[]).forEach(c=>{const i=PX.trs.findIndex(x=>Math.abs(x-c.T[0])<1e-3);if(i<0||seen.has(i))return;seen.add(i);const xx=X(c.T[0]),yy=Y(c.T[1]);ctx.fillStyle='#3d55b0';ctx.beginPath();ctx.arc(xx,yy,1.9*lk,0,6.2832);ctx.fill();lab('T'+(i+1),xx+4*lk,yy+(Math.abs(yy-Y(PX.ltZ))<1.5*lk?-6:11)*lk,'#3d55b0');});}   /* quadro inclinato: tracce degli spigoli sul quadro */
   else {let lx=-1e9,row=0;(PX.trs||[]).forEach((x,i)=>{const xx=X(x),yy=Y(0);ctx.fillStyle='#3d55b0';ctx.beginPath();ctx.arc(xx,yy,1.9*lk,0,6.2832);ctx.fill();row=xx-lx<26*lk?(row+1)%3:0;if(!row)lx=xx;const yl=yy+(12+20*row)*lk;lab('T'+(i+1),xx-5*lk,yl,'#3d55b0');ctx.save();ctx.font='500 '+(fs*0.82)+'px '+F;ctx.fillStyle='#6b7280';ctx.fillText(it(Math.abs(x-PX.Ex)/M*MOD_U,1),xx-5*lk,yl+9*lk);ctx.restore();});}   /* sotto ogni traccia la sua distanza da PT (cm veri): così si riporta dalla pianta pilota, come nel metodo delle tracce */
-  if(PX.planOff&&PX.pil&&PX.pil.tilt){   // quadro inclinato: a sinistra l'alzato laterale (in alto) e la pianta (in basso), con la stessa scala e le profondità allineate
+  if(PX.tf){   /* quadro inclinato: profilo laterale di fianco (ruotato, quadro verticale) e pianta ribaltata sotto la LT */
+    const F=PX.tf,GR='#14161c',BL='#3d55b0',G2='#5b616e';ctx.save();ctx.setLineDash([]);
+    const Ln=(a,b,col,lw,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=lw*lk;ctx.setLineDash(dash?dash.map(v=>v*lk):[]);ln(a,b);ctx.setLineDash([]);},Dt=(q,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(q[0]),Y(q[1]),r*lk,0,6.2832);ctx.fill();};
+    const dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])>1e-4;
+    // collegamenti: quote dal profilo, ascisse dalla pianta
+    PH('al');F.tr.forEach(o=>{Ln(o.Q,o.Ts,CO,0.6,[2,4]);if(Math.abs(o.Tp[1]-o.Ts[1])>1e-3)Ln(o.Tp,[o.Tp[0],o.Ts[1]],CO,0.6,[2,4]);});
+    F.fs.forEach(f=>{if(f.hz)Ln(f.pl,[f.F[0],f.pl[1]>f.F[1]?f.F[1]:f.F[1]],CO,0.6,[2,4]);});
+    // profilo laterale
+    PH('plan');lab(tx('sh.pilotS'),X(F.x0),Y(F.top)-10*lk,G2);
+    Ln(F.g[0],F.g[1],'#8a90a0',1);lab(tx('seq.tfg'),X(F.g[0][0])-34*lk,Y(F.g[0][1])+4*lk,G2);
+    Ln([F.xq,PX.ltZ],[F.xq,F.top+0.4],GR,1.5);
+    F.prof.forEach(s=>s[2]?Ln(s[0],s[1],CO,0.8,[4,3]):Ln(s[0],s[1],GR,1.4));
+    PH('tr');F.tr.forEach(o=>{if(dd(o.P,o.Q))Ln(o.P,o.Q,CO,0.7);});
+    PH('vis');F.fs.forEach(f=>Ln(F.eye,f.q,f.hz?CO:CO,0.8));Ln(F.eye,F.pp,PUR,0.9);
+    F.fs.forEach(f=>Dt(f.q,2.3,PUR));Dt(F.pp,1.8,PUR);Dt(F.eye,2.6,PUR);lab('O',X(F.eye[0])+5*lk,Y(F.eye[1])+3*lk,PUR);
+    {const g={};F.tr.forEach(o=>{if(o.i<0)return;const k=o.Q[1].toFixed(2);(g[k]=g[k]||{q:o.Q,t:[]}).t.push(o.i+1);});Object.values(g).forEach(o=>{Dt(o.q,1.9,BL);lab(o.t.sort((a,b)=>a-b).map(n=>'T'+n).join(' '),X(o.q[0])-4*lk-8*lk*(o.t.length*2.6),Y(o.q[1])-4*lk,BL);});}
+    // pianta ribaltata sotto la LT
+    PH('plan');lab(tx('sh.planB'),X(F.x0),Y(PX.ltZ)+16*lk,G2);
+    F.plan.forEach(s=>{if(s[2])Ln(s[0],s[1],CO,0.8,[4,3]);else Ln(s[0],s[1],GR,1.4);});
+    PH('tr');F.tr.forEach(o=>{if(dd(o.Pp,o.Tp))Ln(o.Pp,o.Tp,CO,0.7);Dt(o.Tp,1.8,BL);});
+    {const seen=new Set();F.tr.forEach(o=>{if(o.i<0||seen.has(o.i))return;seen.add(o.i);lab('T'+(o.i+1),X(o.Tp[0])-4*lk,Y(o.Tp[1])+12*lk,BL);});}
+    PH('vis');{const hz=F.fs.filter(f=>f.hz);if(hz.length){const y=hz[0].pl[1];let a=1e9,b=-1e9;hz.forEach(f=>{a=Math.min(a,f.pl[0]);b=Math.max(b,f.pl[0]);});F.plan.forEach(s=>{a=Math.min(a,s[0][0],s[1][0]);b=Math.max(b,s[0][0],s[1][0]);});Ln([a-1,y],[b+1,y],PUR,0.8,[5,3]);ctx.textAlign='right';lab(tx(big?'lb.LO':'sh.hl'),X(a-1)-6*lk,Y(y)+4*lk,PUR);ctx.textAlign='left';}
+      hz.forEach(f=>{Ln(F.eyeP,f.pl,CO,0.8);Dt(f.pl,2.3,PUR);});Dt(F.eyeP,2.6,PUR);lab("O′",X(F.eyeP[0])+5*lk,Y(F.eyeP[1])+12*lk,PUR);}
+    ctx.restore();}
+  else if(PX.planOff&&PX.pil&&PX.pil.tilt){   // quadro inclinato: a sinistra l'alzato laterale (in alto) e la pianta (in basso), con la stessa scala e le profondità allineate
     const G=PX.pil.tilt,px0=SP?SP.fx:0,py0=SP?SP.fy:26,pw=(SP?SP.fw:w)*0.36,ph=(SP?SP.fh:h-26),gap=22;
     const A=[],Bv=[],Cv=[],addA=p=>{A.push(p);Bv.push(p);},addB=p=>{A.push(p);Cv.push(p);};
     G.prof.forEach(s=>{addA(s[0]);addA(s[1]);});[G.eye,G.R3,G.Fh3,G.PP3,V(0,0,0)].forEach(P=>{if(P)addA(G.pr(P));});G.tr.forEach(o=>{if(o.v)addA(G.pr(o.T));});
@@ -3751,17 +3931,187 @@ function perspExtrasDraw(ctx,PX,X,Y,w,h,lk,big){
     ctx.restore();}   // tracce sulla linea di terra
   ctx.restore();}
 var SHZ={z:1,x:0,y:0};
+
+/* ---- Sequenza di disegno nelle assonometrie: figura piana in vera forma e riporto delle misure con gli archi ---- */
+function axBase(){const so=solid;if(!so||!so.v||!so.faces)return null;let zm=1e9;so.v.forEach(p=>{zm=Math.min(zm,p.z);});
+  const seen=new Set(),fs=[];so.faces.forEach(f=>{if(f.idx.length<3||!f.idx.every(i=>Math.abs(so.v[i].z-zm)<1e-4))return;const k=f.idx.slice().sort((a,b)=>a-b).join(',');if(seen.has(k))return;seen.add(k);fs.push(f.idx);});
+  return fs.length?{fs,zm}:null;}
+const axNr=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
+function persSeqPrep(S,big){
+  if(!(big&&!window.__shEx&&!S.QH&&!S.tilt&&!state.lab&&!state.shadow&&!entIs()&&!state.cut&&!state.pPlanOff&&solid&&(state.solid==='sfera'||(!solid.round&&solid.smooth&&solid.smooth.size===0))))return null;
+  const PX=perspExtras(S);if(!PX||PX.planOff||PX.tilt||!PX.cons||!PX.cons.length)return null;
+  const hasH=PX.cons.some(c=>Math.abs(c.T[1])>1e-6),keys=['pr1','pr2','pr3','pr4','pr5'];if(hasH)keys.push('pr6');keys.push('pr7','pr8','a6');
+  if(state.solid==='sfera'){keys[2]='ps3';keys[3]='ps4';keys[4]='ps5';const i6=keys.indexOf('pr6');if(i6>=0)keys[i6]='ps6';keys[keys.indexOf('pr7')]='ps7';keys[keys.indexOf('pr8')]='ps8';keys[keys.length-1]='ps9';}
+  const n=keys.length,sa=hasH?6:5,sf=sa+1;
+  SEQ.cfg='ax';SEQ.keys=keys;SEQ.n=n;SEQ.step=Math.max(1,Math.min(n,SEQ.step));SEQ.fin=SEQ.on&&SEQ.step===n;SEQ.sfx='';
+  SEQ.map={lt:1,lo:1,o:2,plan:3,vis:4,tr:5,al:sa,fug:sf,img:sf+1,fill:n,misc:n};
+  return{kind:'persp',sph:state.solid==='sfera'};}
+function axSphN(S){   /* sfera in assonometria obliqua: piano meridiano ribaltato, tangenti ai raggi, cerchi dei paralleli, contorno come inviluppo */
+  const a=S.cons[0][0],b=S.cons[0][1],C=a.clone().add(b).multiplyScalar(0.5),r=a.distanceTo(b)/2,q0=S.Q(C),q1=S.Q(C.clone().add(V(0,1,0))),sx=q1.x-q0.x,sz=q1.z-q0.z,tn=Math.hypot(sx,sz);
+  if(!(tn>1e-6&&r>1e-9))return null;
+  const keys=['q1','n2','n3','n4','n5','n6','n7'],n=7,th=Math.atan(tn),ct=Math.cos(th),e={x:-sx/tn,z:-sz/tn};let p={x:e.z,z:-e.x};if(p.x<0||(Math.abs(p.x)<1e-9&&p.z<0))p={x:-p.x,z:-p.z};
+  SEQ.cfg='ax';SEQ.keys=keys;SEQ.n=n;SEQ.step=Math.max(1,Math.min(n,SEQ.step));SEQ.fin=SEQ.on&&SEQ.step===n;SEQ.sfx='';
+  SEQ.map={axes:1,f2:2,f3:3,f4:4,f5:5,img:6,cir:6,pts:6,ctr:6,sq:6,fill:n,misc:n};
+  const f2=v=>(Math.round(v*100)/100).toString().replace('.',lang==='en'?'.':','),dF=3*r,sm=r/ct*1.3,F={x:q0.x+dF*p.x,z:q0.z+dF*p.z},pts=[];
+  [-2.3*r,2.9*r].forEach(t=>[-Math.max(sm,1.9*r),sm].forEach(s=>pts.push([F.x+t*p.x+s*e.x,F.z+t*p.z+s*e.z])));[-sm,sm].forEach(s=>pts.push([q0.x+s*e.x,q0.z+s*e.z]));
+  if(SEQ.step===3)SEQ.sfx=({it:'Qui θ = '+f2(th*180/Math.PI)+'°: semiasse maggiore r/cos θ = '+f2(1/ct)+' r, semiasse minore r.',en:'Here θ = '+f2(th*180/Math.PI)+'°: semi-major axis r/cos θ = '+f2(1/ct)+' r, semi-minor axis r.',zh:'此处 θ = '+f2(th*180/Math.PI)+'°：长半轴 r/cos θ = '+f2(1/ct)+' r，短半轴 r。'})[lang];
+  return{kind:'S',nw:true,C:q0,r,e,p,th,dF,sm,F,pts};}
+function axSeqPrep(S,big){
+  S.axis.forEach(a=>{if(a._qt0)a.qt=a._qt0;});
+  if(S.persp&&!S.mg)return persSeqPrep(S,big);
+  if(state.solid==='sfera'&&big&&!window.__shEx&&!S.mg&&!S.persp&&!state.lab&&!state.shadow&&!entIs()&&!state.cut&&S.cons&&S.cons.length>=6){const NW=axSphN(S);if(NW)return NW;SEQ.cfg='ax';SEQ.keys=['q1','q2','q3','q4','q5'];SEQ.n=5;SEQ.step=Math.max(1,Math.min(5,SEQ.step));SEQ.fin=SEQ.on&&SEQ.step===5;SEQ.sfx='';SEQ.map={axes:1,ctr:2,sq:3,pts:4,cir:5,img:5,fill:5,misc:5};
+    if(SEQ.step===2||SEQ.step===3){try{const f2=v=>(Math.round(v*100)/100).toString().replace('.',lang==='en'?'.':','),dm=[0,1].map(i=>{const a=S.cons[i][0],b=S.cons[i][1],qa=S.Q(a),qb=S.Q(b),l3=a.distanceTo(b),l2=Math.hypot(qb.x-qa.x,qb.z-qa.z);let g=Math.atan2(qb.z-qa.z,qb.x-qa.x)*180/Math.PI;g=((g%180)+180)%180;return{k:l3>1e-9?l2/l3:0,g};});
+      const dg=g=>{const h=Math.min(g,180-g),v=Math.abs(g-90);return h<0.5?({it:'orizzontale',en:'horizontal',zh:'水平'}[lang]):v<0.5?({it:'verticale',en:'vertical',zh:'竖直'}[lang]):({it:'inclinato di '+f2(g<=90?g:180-g)+'° rispetto alla linea orizzontale',en:'inclined '+f2(g<=90?g:180-g)+'° to the horizontal',zh:'与水平线成 '+f2(g<=90?g:180-g)+'°'}[lang]);};
+      SEQ.sfx=dm.map((d,i)=>({it:'Diametro '+(i+1)+': '+dg(d.g)+', lungo '+f2(d.k)+' × 2r.',en:'Diameter '+(i+1)+': '+dg(d.g)+', length '+f2(d.k)+' × 2r.',zh:'直径 '+(i+1)+'：'+dg(d.g)+'，长 '+f2(d.k)+' × 2r。'}[lang])).join(' ');}catch(e_){SEQ.sfx='ERR '+e_.message;}}
+    return{kind:'S'};}
+
+  if(!(big&&!window.__shEx&&!S.mg&&!S.persp&&!state.lab&&!state.shadow&&!entIs()&&!state.cut&&solid&&!solid.round&&solid.smooth&&solid.smooth.size===0&&solid.v&&solid.v.length))return null;
+  const bs=axBase();if(!bs)return null;
+  const so=solid,zm=bs.zm,cls=so.edges.map(e=>{const a0=Math.abs(so.v[e.a].z-zm)<1e-4,b0=Math.abs(so.v[e.b].z-zm)<1e-4;return a0&&b0?'e_b':(a0||b0)?'e_v':'e_t';});
+  const hasV=cls.includes('e_v'),hasT=cls.includes('e_t'),keys=['a1','a2','a8','a9','a7','a3'];if(hasV)keys.push(hasT?'a4':'a4p');if(hasT)keys.push('a5');keys.push('a6');
+  const n=keys.length,sV=hasV?7:n,sT=hasT?(hasV?8:7):n;
+  SEQ.cfg='ax';SEQ.keys=keys;SEQ.n=n;SEQ.step=Math.max(1,Math.min(n,SEQ.step));SEQ.fin=!SEQ.on||SEQ.step===n;
+  SEQ.map={true:1,axes:2,mh:3,mv:4,arc:5,e_b:6,cb:6,e_v:sV,e_t:sT,fill:n,misc:n};
+  const ortho=state.mode==='ortho',f2=v=>(Math.round(v*100)/100).toString().replace('.',lang==='en'?'.':',');
+  if(state.sa&&(Math.abs(state.psi-state.sa[0])>1e-6||Math.abs(state.phi-state.sa[1])>1e-6||Math.abs(state.theta-state.sa[2])>1e-6))return null;
+  if(state.mode==='obl'&&(S.QH?(state.phi||state.theta):(state.phi||state.theta||state.psi)))return null;
+  if(state.mode==='obl'&&((S.QH&&S.RB==='xy')||(!S.QH&&S.RB==='xz')))return axSeqPrepO(S,bs,cls,hasV,hasT);
+  const O=S.axis[0].qo,o=S.o,dirs=S.dirs;
+  const Vq=dirs.map(d=>{const q1=S.Q(o.clone().add(d));return{x:q1.x-O.x,z:q1.z-O.z};});
+  const U=Vq.map(v=>{const L=Math.hypot(v.x,v.z),c=(ortho&&L>1e-6)?1/L:1;return{x:v.x*c,z:v.z*c};});
+  const cs_=i=>U[i].x/(Math.hypot(U[i].x,U[i].z)||1);let [i0,i1]={xy:[0,1],xz:[0,2],yz:[1,2]}[S.RB||'xy'];if(cs_(i1)>cs_(i0)+1e-6){const t_=i0;i0=i1;i1=t_;}
+  const AXN=['x','y','z'],n0=AXN[i0],n1=AXN[i1];
+  const dd=W=>[0,1,2].map(i=>W.clone().sub(o).dot(dirs[i]));
+  const Pi=S.W.map(W=>{const d=dd(W);return{x:O.x+d[0]*U[0].x+d[1]*U[1].x+d[2]*U[2].x,z:O.z+d[0]*U[0].z+d[1]*U[1].z+d[2]*U[2].z};});
+  if(ortho)S.axis.forEach(a=>{if(!a._qt0)a._qt0=a.qt.clone();a.qt=a.qo.clone().add(a._qt0.clone().sub(a.qo).multiplyScalar(1.25));});
+  const poly=bs.fs.map(idx=>idx.map(i=>{const d=dd(S.W[i]);return[d[i0],d[i1],i];}));
+  let xb=-1e9,yb=-1e9;poly.forEach(pl=>pl.forEach(q=>{xb=Math.max(xb,q[0]);yb=Math.max(yb,q[1]);}));   // xb: estensione verticale della figura (misure sull'asse x), yb: orizzontale (asse y)
+  const ux=[],uy=[],un=(arr,v)=>{if(v>1e-6&&!arr.some(w=>Math.abs(w-v)<1e-6))arr.push(v);};
+  poly.forEach(pl=>pl.forEach(q=>{un(ux,q[0]);un(uy,q[1]);}));
+  const lx=Math.atan2(U[i0].z,U[i0].x),ly=Math.atan2(U[i1].z,U[i1].x),a0x=1.5*Math.PI,dlx=(((lx-a0x)%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  // lato della figura rispetto all'asse verticale: quello che lascia meno sovrapposizione con l'immagine (a parità, a sinistra come nel metodo classico)
+  let ib=[1e9,-1e9,1e9,-1e9];Pi.forEach(q=>{ib=[Math.min(ib[0],q.x),Math.max(ib[1],q.x),Math.min(ib[2],q.z),Math.max(ib[3],q.z)];});
+  const ov=sd=>{const fa=sd<0?O.x-yb:O.x,fb2=sd<0?O.x:O.x+yb,za=O.z-xb,zb=O.z;return Math.max(0,Math.min(fb2,ib[1])-Math.max(fa,ib[0]))*Math.max(0,Math.min(zb,ib[3])-Math.max(za,ib[2]));};
+  const side=-1,a0y=Math.PI,dly=axNr(ly-a0y);
+  const kx=Math.hypot(U[i0].x,U[i0].z),ky=Math.hypot(U[i1].x,U[i1].z),rx=Math.abs(kx-1)>0.02,ry=Math.abs(ky-1)>0.02;
+  const fk=k=>Math.abs(k-0.5)<0.01?'½':f2(k);
+  const dirW=d=>d>0?{it:'antiorario',en:'counter-clockwise',zh:'逆时针'}[lang]:{it:'orario',en:'clockwise',zh:'顺时针'}[lang];
+  const nm=(r,k,ax)=>({it:"Sull'asse "+ax+" le misure in arancione vanno riportate ridotte (×"+fk(k)+"): per quell'asse non si usa l'arco.",en:'On the '+ax+' axis the orange measures are carried reduced (×'+fk(k)+'): no arc for that axis.',zh:ax+' 轴上橙色尺寸按 ×'+fk(k)+' 取值，该轴不用圆弧。'}[lang]);
+  const arcTx=[];if(!rx)arcTx.push(({it:'asse verticale → '+n0+' in senso ',en:'vertical axis → '+n0+' ',zh:'竖直轴→'+n0+' '}[lang])+dirW(dlx));if(!ry)arcTx.push(({it:'asse orizzontale → '+n1+' in senso ',en:'horizontal axis → '+n1+' ',zh:'水平轴→'+n1+' '}[lang])+dirW(dly));
+  SEQ.sfx=(ortho?{it:'Misure vere sugli assi: coefficiente di riduzione 1. ',en:'True lengths on the axes: reduction coefficient 1. ',zh:'轴上取实长：变形系数 1。'}[lang]:'')+(arcTx.length?({it:'Archi: ',en:'Arcs: ',zh:'圆弧：'}[lang])+arcTx.join(', ')+'. ':'')+(rx?nm(rx,kx,n0)+' ':'')+(ry?nm(ry,ky,n1):'');
+  const pts=[[O.x+(side<0?-yb:yb)-(side<0?0.9:-0.9),O.z-xb-0.9],[O.x+0.2,O.z+0.2]];Pi.forEach(q=>pts.push([q.x,q.z]));
+  const samp=(m,a0,dl)=>{for(let k=0;k<=8;k++){const a=a0+dl*k/8;pts.push([O.x+m*Math.cos(a),O.z+m*Math.sin(a)]);}};
+  ux.slice(0,14).forEach(m=>samp(m,a0x,dlx));uy.slice(0,14).forEach(m=>samp(m,a0y,dly));
+  return{act:SEQ.on,kind:'A',rx,ry,kx,ky,fk,cls,poly,O,U:[U[i0],U[i1]],Pi,ux,uy,lx,ly,dlx,dly,a0x,a0y,side,xb,yb,pre:!SEQ.fin,pts,ph:cls};}
+function axSeqPrepO(S,bs,cls,hasV,hasT){
+  const QH=!!S.QH;
+  const ei=QH?2:1,k=S.axis[ei].k,red=Math.abs(k-1)>0.02,O=S.axis[0].qo,o=S.o,dirs=S.dirs;
+  const keys=[QH?'c1p':'c1f'];if(hasV)keys.push(QH?'c5z':'c5y',hasT?'c2':'c2p');if(hasT)keys.push('a5');keys.push('a6');
+  const n=keys.length,s2=hasV?2:n,s3=hasV?3:n,s4=hasT?(hasV?4:2):n;
+  SEQ.cfg='ax';SEQ.keys=keys;SEQ.n=n;SEQ.step=Math.max(1,Math.min(n,SEQ.step));SEQ.fin=SEQ.on&&SEQ.step===n;
+  SEQ.map={true:1,axes:1,e_b:1,cb:1,mh:1,mv:1,arc:1,red:s2,e_v:s3,e_t:s4,fill:n,misc:n};
+  const f2=v=>(Math.round(v*100)/100).toString().replace('.',lang==='en'?'.':','),fk=Math.abs(k-0.5)<0.01?'½':f2(k);
+  SEQ.sfx=red?({it:'Le misure in arancione vanno riportate ridotte della metà (×'+fk+'), perché sull\'asse '+(QH?'z':'y')+' i coefficienti sono ridotti.',en:'The orange measures are carried reduced (×'+fk+'): this axis has a reduction coefficient.',zh:'橙色尺寸按 ×'+fk+' 取值：该轴有变形系数。'}[lang]):'';
+  if(red&&Math.abs(k-0.5)>=0.01)SEQ.sfx=({it:'Le misure in arancione vanno riportate ridotte (×'+fk+').',en:'The orange measures are carried reduced (×'+fk+').',zh:'橙色尺寸按 ×'+fk+' 取值。'}[lang]);
+  const Pi=S.Qv.map(q=>({x:q.x,z:q.z})),poly=bs.fs.map(idx=>idx.map(i=>({i,x:Pi[i].x,z:Pi[i].z})));
+  const Ve={x:S.Q(o.clone().add(dirs[ei])).x-O.x,z:S.Q(o.clone().add(dirs[ei])).z-O.z},hs=[];
+  S.W.forEach((W,i)=>{const h=W.clone().sub(o).dot(dirs[ei]);if(h>1e-6&&!hs.some(v=>Math.abs(v-h)<1e-6))hs.push(h);});
+  const pts=[[O.x,O.z]];Pi.forEach(q=>pts.push([q.x,q.z]));let zl=1e9;poly.forEach(pl=>pl.forEach(q=>{zl=Math.min(zl,q.z);}));pts.push([O.x,zl-0.9]);
+  hs.slice(0,6).forEach(h=>pts.push([O.x+h*Ve.x,O.z+h*Ve.z]));
+  return{kind:'O',act:SEQ.on,cls,poly,O,Pi,pre:!SEQ.fin,pts,ph:cls,ei,red,k,fk,hs,Ve,ex:Ve};}
+function axSeqDrawO(ctx,S,P,X,Y,lk,big){
+  const fs=big?12:9;PH('true');ctx.save();ctx.lineJoin='round';ctx.setLineDash([]);ctx.strokeStyle='#14161c';ctx.lineWidth=2.3*lk;
+  P.poly.forEach(pl=>{ctx.beginPath();pl.forEach((q,i)=>{i?ctx.lineTo(X(q.x),Y(q.z)):ctx.moveTo(X(q.x),Y(q.z));});ctx.closePath();ctx.stroke();});
+  ctx.fillStyle='#14161c';P.poly.forEach(pl=>pl.forEach(q=>{ctx.beginPath();ctx.arc(X(q.x),Y(q.z),2.4*lk,0,6.2832);ctx.fill();}));
+  let xa=1e9,xb=-1e9,zl=1e9;P.poly.forEach(pl=>pl.forEach(q=>{xa=Math.min(xa,q.x);xb=Math.max(xb,q.x);zl=Math.min(zl,q.z);}));
+  ctx.font='600 '+fs+'px "IBM Plex Sans","Noto Sans SC",sans-serif';ctx.fillStyle='#4a5063';ctx.textAlign='center';ctx.fillText(tx('seq.tf'),X((xa+xb)/2),Y(zl)+18*lk);ctx.restore();
+  if(P.hs.length){PH('red');ctx.save();ctx.setLineDash([]);const cc=P.red?'#e07a00':'#0b5fff';ctx.strokeStyle=cc;ctx.fillStyle=cc;ctx.lineWidth=3.2*lk;ctx.lineCap='round';
+    const hm=Math.max(...P.hs.slice(0,6));ctx.beginPath();ctx.moveTo(X(P.O.x),Y(P.O.z));ctx.lineTo(X(P.O.x+hm*P.Ve.x),Y(P.O.z+hm*P.Ve.z));ctx.stroke();
+    P.hs.slice(0,6).forEach(h=>{ctx.beginPath();ctx.arc(X(P.O.x+h*P.Ve.x),Y(P.O.z+h*P.Ve.z),3.4*lk,0,6.2832);ctx.fill();});
+    const L=Math.hypot(P.Ve.x,P.Ve.z)||1,tx_=X(P.O.x+hm*P.Ve.x)-14*lk*(P.Ve.x/L)*(-1),ty_=Y(P.O.z+hm*P.Ve.z)-14*lk*(P.Ve.z/L)*(-1)*(-1);
+    ctx.font='700 '+(fs+2)+'px "IBM Plex Sans",sans-serif';ctx.textAlign='left';if(P.red)ctx.fillText('×'+P.fk,X(P.O.x+hm*P.Ve.x)+10*lk,Y(P.O.z+hm*P.Ve.z)+16*lk);ctx.restore();}}
+function seqAxHook(ctx){['stroke','fill','fillText','strokeText'].forEach(m=>{const f=CanvasRenderingContext2D.prototype[m];
+  ctx[m]=function(...a){if(!SEQ.act)return f.apply(this,a);const v=seqVis(SEQ.ph);if(v===0)return;if(v===3)return f.apply(this,a);
+    const ga=this.globalAlpha,ss=this.strokeStyle,fs=this.fillStyle,lw=this.lineWidth;
+    try{if(v===2)this.globalAlpha=ga*0.45;else if(v===1&&SEQ.t<1)this.globalAlpha=ga*(0.1+0.9*SEQ.t);
+      if(v===2){}else if(m==='stroke'){this.strokeStyle=SEQ.HI;this.lineWidth=lw+0.5;}else if(m==='fillText')this.fillStyle=SEQ.HI;
+      return f.apply(this,a);}finally{this.globalAlpha=ga;this.strokeStyle=ss;this.fillStyle=fs;this.lineWidth=lw;}};});}
+function axSeqDrawS(ctx,P,X,Y,lk,big){
+  const C=P.C,r=P.r,e=P.e,p=P.p,th=P.th,ct=Math.cos(th),st=Math.sin(th),fs=big?12:9,F=P.F,sc=X(1)-X(0),sm=P.sm,CO='#7d93c4',BL='#3d55b0',OR='#d9731a',tl=Math.tan(th);
+  const at=(B,t,s)=>[X(B.x+t*p.x+s*e.x),Y(B.z+t*p.z+s*e.z)],seg=(a,b)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();},
+    dot=(a,col,rr)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(a[0],a[1],(rr||2.6)*lk,0,6.2832);ctx.fill();},
+    cir=(B,s,rad)=>{const c=at(B,0,s);ctx.beginPath();ctx.arc(c[0],c[1],rad*sc,0,6.2832);ctx.stroke();},
+    lab=(t,a,dx,dy,col)=>{ctx.save();ctx.font='600 '+fs+'px "IBM Plex Mono",monospace';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.fillStyle=col||BL;ctx.strokeText(t,a[0]+dx*lk,a[1]+dy*lk);ctx.fillText(t,a[0]+dx*lk,a[1]+dy*lk);ctx.restore();};
+  const tt=[0.8,0.5,-0.5,-0.8].map(k=>k*r),all=[0].concat(tt);
+  ctx.save();ctx.lineCap='butt';ctx.setLineDash([]);
+  PH('f5');ctx.strokeStyle=CO;ctx.lineWidth=0.9*lk;all.forEach(t=>cir(C,-t*tl,Math.sqrt(Math.max(0,r*r-t*t))));
+  [1,-1].forEach(sg=>{PH('f3');dot(at(C,0,sg*r/ct),OR,2.8);});
+  if(SEQ.fin){ctx.restore();return;}
+  PH('f2');ctx.strokeStyle='#8a90a0';ctx.lineWidth=0.9*lk;ctx.setLineDash([8*lk,3*lk,2*lk,3*lk]);seg(at(C,0,-sm),at(C,0,sm));ctx.setLineDash([]);lab('a',at(C,0,sm),5,-2,'#5b616e');
+  ctx.strokeStyle=BL;ctx.lineWidth=2*lk;seg(at(F,0,-sm),at(F,0,sm));lab('π',at(F,0,sm),5,-2);
+  ctx.lineWidth=1.1*lk;cir(F,0,r);dot(at(F,0,0),BL,2.4);lab('(C)',at(F,0,0),-24,14);
+  {const t0=at(F,-1.9*r*ct,-1.9*r*st),h0=at(F,-1.2*r*ct,-1.2*r*st),dx=h0[0]-t0[0],dy=h0[1]-t0[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;ctx.strokeStyle=OR;ctx.fillStyle=OR;ctx.lineWidth=1.6*lk;seg(t0,h0);ctx.beginPath();ctx.moveTo(h0[0],h0[1]);ctx.lineTo(h0[0]-ux*9*lk+uy*4*lk,h0[1]-uy*9*lk-ux*4*lk);ctx.lineTo(h0[0]-ux*9*lk-uy*4*lk,h0[1]-uy*9*lk+ux*4*lk);ctx.closePath();ctx.fill();lab('D∞',t0,-8,-6,OR);}
+  {const u=0.9*r,k=tl,P0=at(F,1.5*r,-1.5*r),P1=at(F,1.5*r+u,-1.5*r),P2=at(F,1.5*r+u,-1.5*r+k*u),dx=P2[0]-P0[0],dy=P2[1]-P0[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+    ctx.strokeStyle=BL;ctx.lineWidth=1.1*lk;seg(P0,P1);seg(P1,P2);ctx.strokeStyle=OR;ctx.fillStyle=OR;ctx.lineWidth=1.6*lk;seg(P0,P2);ctx.beginPath();ctx.moveTo(P2[0],P2[1]);ctx.lineTo(P2[0]-ux*9*lk+uy*4*lk,P2[1]-uy*9*lk-ux*4*lk);ctx.lineTo(P2[0]-ux*9*lk-uy*4*lk,P2[1]-uy*9*lk+ux*4*lk);ctx.closePath();ctx.fill();
+    lab('1',[(P0[0]+P1[0])/2,P0[1]],-3,14);lab('k = '+(Math.round(k*100)/100).toString().replace('.',lang==='en'?'.':','),[P1[0],(P1[1]+P2[1])/2],6,4);lab('D∞',P0,-10,-6,OR);lab('θ',P0,22,-4,OR);}
+  PH('f3');[1,-1].forEach(sg=>{const T=at(F,-sg*r*st,sg*r*ct),Tq=at(F,0,sg*r/ct),Tp=at(C,0,sg*r/ct),A=at(F,sg*0.35*r*ct,sg*(r/ct+0.35*r*st)),B=at(F,-sg*(r*st+0.5*r*ct),sg*(r*ct-0.5*r*st));
+    ctx.strokeStyle=CO;ctx.lineWidth=0.9*lk;ctx.setLineDash([5*lk,3*lk]);seg(at(F,0,0),T);ctx.setLineDash([]);
+    ctx.strokeStyle=BL;ctx.lineWidth=1.1*lk;seg(A,B);dot(T,BL,2.4);dot(Tq,BL,2.4);
+    ctx.strokeStyle=CO;ctx.lineWidth=0.9*lk;ctx.setLineDash([5*lk,3*lk]);seg(Tq,Tp);ctx.setLineDash([]);
+    if(sg>0){lab('T',T,-12,-6);lab('(T)′',Tq,5,-5);lab('T′',Tp,-18,-6,OR);}});
+  PH('f4');tt.forEach((t,i)=>{const s=-t*tl,pi=at(F,t,0),pq=at(F,0,s),pc=at(C,0,s);
+    ctx.strokeStyle=CO;ctx.lineWidth=0.9*lk;seg(at(F,t,-Math.sqrt(Math.max(0,r*r-t*t))),at(F,t,Math.sqrt(Math.max(0,r*r-t*t))));
+    ctx.strokeStyle=BL;ctx.lineWidth=1*lk;seg(pi,pq);ctx.strokeStyle=CO;ctx.setLineDash([5*lk,3*lk]);seg(pq,pc);ctx.setLineDash([]);
+    dot(pi,BL,2.2);dot(pq,BL,2);dot(pc,OR,2.4);lab(String(i+1),pi,-4,14);lab((i+1)+'′',pc,-18,-5,OR);});
+  ctx.strokeStyle=CO;ctx.lineWidth=0.9*lk;ctx.setLineDash([2*lk,3*lk]);seg(at(F,-r,0),at(F,r,0));ctx.setLineDash([]);
+  ctx.restore();}
+function seqAxUnhook(ctx){SEQ.act=false;['stroke','fill','fillText','strokeText'].forEach(m=>{delete ctx[m];});}
+function axSeqDraw(ctx,S,P,X,Y,lk,big){if(P.kind==='O')return axSeqDrawO(ctx,S,P,X,Y,lk,big);   // figura in vera forma a fianco dell'origine O; misure su asse orizzontale e verticale; archi di centro O; parallele agli assi
+  const O=P.O,sc=X(1)-X(0),fs=big?12:9,sd=P.side,Fx=d=>X(O.x+sd*d),Fy=d=>Y(O.z-d),ox=X(O.x),oy=Y(O.z);
+  PH('axes');ctx.save();ctx.strokeStyle='#8a90a0';ctx.lineWidth=1.2*lk;ctx.setLineDash([]);ctx.lineCap='butt';   // asse orizzontale e asse verticale di riferimento per le misure
+  ctx.beginPath();ctx.moveTo(X(O.x-(P.yb+1.2)),oy);ctx.lineTo(X(O.x+(P.yb+1.2)),oy);ctx.moveTo(ox,oy);ctx.lineTo(ox,Y(O.z-(P.xb+0.9)));ctx.stroke();ctx.restore();
+  PH('true');ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash([]);
+  ctx.strokeStyle='#14161c';ctx.lineWidth=2.3*lk;
+  P.poly.forEach(pl=>{ctx.beginPath();pl.forEach((q,i)=>{i?ctx.lineTo(Fx(q[1]),Fy(q[0])):ctx.moveTo(Fx(q[1]),Fy(q[0]));});ctx.closePath();ctx.stroke();});
+  ctx.fillStyle='#14161c';P.poly.forEach(pl=>pl.forEach(q=>{ctx.beginPath();ctx.arc(Fx(q[1]),Fy(q[0]),2.4*lk,0,6.2832);ctx.fill();}));
+  ctx.font='600 '+fs+'px "IBM Plex Sans","Noto Sans SC",sans-serif';ctx.fillStyle='#4a5063';ctx.textAlign='center';ctx.fillText(tx('seq.tf'),Fx(P.yb/2),Fy(P.xb)+16*lk);ctx.textAlign='left';
+  ctx.restore();
+  const dash=()=>{ctx.save();ctx.lineWidth=0.8*lk;ctx.strokeStyle='#7d93c4';ctx.setLineDash([5*lk,3*lk]);ctx.lineCap='butt';ctx.fillStyle='#7d93c4';};
+  const dot=(x,y)=>{ctx.beginPath();ctx.arc(x,y,2.2*lk,0,6.2832);ctx.fill();};
+  const seen=new Set(),vs=[];P.poly.forEach(pl=>pl.forEach(q=>{if(seen.has(q[2]))return;seen.add(q[2]);vs.push(q);}));
+  // 1) perpendicolari all'asse orizzontale: distanza dall'asse verticale
+  PH('mh');dash();if(P.ry){ctx.strokeStyle='#e07a00';ctx.fillStyle='#e07a00';}vs.forEach(q=>{ctx.beginPath();ctx.moveTo(Fx(q[1]),Fy(q[0]));ctx.lineTo(Fx(q[1]),oy);ctx.stroke();});
+  P.uy.slice(0,14).forEach(m=>dot(Fx(m),oy));ctx.restore();
+  // 2) perpendicolari all'asse verticale: distanza dall'asse orizzontale
+  PH('mv');dash();if(P.rx){ctx.strokeStyle='#e07a00';ctx.fillStyle='#e07a00';}vs.forEach(q=>{ctx.beginPath();ctx.moveTo(Fx(q[1]),Fy(q[0]));ctx.lineTo(ox,Fy(q[0]));ctx.stroke();});
+  P.ux.slice(0,14).forEach(m=>dot(ox,Fy(m)));ctx.restore();
+  // 3) archi di centro O: asse verticale → x, asse orizzontale → y
+  PH('arc');dash();
+  const arc=(m,a0,dl)=>{ctx.beginPath();ctx.arc(ox,oy,m*sc,-a0,-(a0+dl),dl>0);ctx.stroke();};
+  if(!P.rx)P.ux.slice(0,14).forEach(m=>arc(m,P.a0x,P.dlx));if(!P.ry)P.uy.slice(0,14).forEach(m=>arc(m,P.a0y,P.dly));
+  ctx.setLineDash([]);
+  const pd=(m,i,red)=>{const x=X(O.x+m*P.U[i].x),y=Y(O.z+m*P.U[i].z);ctx.save();if(red){ctx.fillStyle='#e07a00';}dot(x,y);ctx.restore();};
+  P.ux.slice(0,14).forEach(m=>pd(m,0,P.rx));P.uy.slice(0,14).forEach(m=>pd(m,1,P.ry));
+  [[P.rx,0,P.kx],[P.ry,1,P.ky]].forEach(([r,i,k])=>{if(!r)return;const tx=X(O.x+P.U[i].x*(i?P.yb:P.xb)),ty=Y(O.z+P.U[i].z*(i?P.yb:P.xb));ctx.save();ctx.fillStyle='#e07a00';ctx.font='600 '+fs+'px "IBM Plex Sans",sans-serif';ctx.textAlign='left';const ux_=P.U[i].x,uz_=P.U[i].z,ln=Math.hypot(ux_,uz_)||1;ctx.textAlign='center';ctx.fillText(P.fk(k)+'×',tx+ux_/ln*30*lk,ty-uz_/ln*30*lk+4*lk);ctx.restore();});
+  ctx.restore();
+  // 4) parallele agli assi dai punti riportati: incontrandosi danno i vertici della base
+  PH('cb');dash();vs.forEach(q=>{const Q=P.Pi[q[2]],ax=O.x+q[0]*P.U[0].x,az=O.z+q[0]*P.U[0].z,bx=O.x+q[1]*P.U[1].x,bz=O.z+q[1]*P.U[1].z;
+    ctx.beginPath();ctx.moveTo(X(ax),Y(az));ctx.lineTo(X(Q.x),Y(Q.z));ctx.moveTo(X(bx),Y(bz));ctx.lineTo(X(Q.x),Y(Q.z));ctx.stroke();});
+  ctx.restore();}
 function drawImage(cv,S,big){
   if(!big&&state.show.letters){const L0=state.show.letters,al=state.labAllL;state.show.letters=false;LAB_NOLET=true;try{drawImage(cv,S,big);}finally{state.show.letters=L0;LAB_NOLET=false;}return;}   // anteprima piccola: mai le lettere, in nessuna visualizzazione
   const ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight,dpr=window.__shEx?2:Math.min(2,window.devicePixelRatio||1);
   if(!w||!h)return;
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  if(S.mg){LAB_PK=null;drawSheet(ctx,w,h,S,big);cv._lpk=vtxOn(S)?LAB_PK:null;if(big&&!window.__shEx){const zb=document.getElementById('shzoom');if(zb){zb.hidden=!cv._zm;const o=zb.querySelector('.zp');if(o)o.textContent=Math.round(SHZ.z*100)+'%';}}return;}
-  if(big){const zb=document.getElementById('shzoom');if(zb)zb.hidden=true;}
-  const pts=S.Qv.map(q=>[q.x,q.z]);
+  if(S.mg){LAB_PK=null;drawSheet(ctx,w,h,S,big);cv._lpk=vtxOn(S)?LAB_PK:null;if(big&&!window.__shEx&&window.seqUI)seqUI(seqOK(S));if(big&&!window.__shEx){const zb=document.getElementById('shzoom');if(zb){zb.hidden=!cv._zm;const o=zb.querySelector('.zp');if(o)o.textContent=Math.round(SHZ.z*100)+'%';}}return;}
+  cv._zm=false;if(big){const zb=document.getElementById('shzoom');if(zb)zb.hidden=true;}
+  ['stroke','fill','fillText','strokeText'].forEach(m=>{delete ctx[m];});SEQ.act=false;
+  const AXP=big?axSeqPrep(S,big):null;if(big&&window.seqUI)seqUI(!!AXP);const AXQ=(AXP&&AXP.kind!=='persp'&&AXP.kind!=='S'&&(SEQ.on||AXP.kind!=='O'))?AXP:null;const AXS=(AXP&&AXP.kind==='S'&&SEQ.on)?AXP:null;const PSQ=(AXP&&AXP.kind==='persp'&&SEQ.on)?AXP:null;if(AXQ||PSQ||AXS){SEQ.act=true;SEQ.ph='paper';seqAxHook(ctx);}
+  const pts=S.Qv.map(q=>[q.x,q.z]);if(AXS&&AXS.pts)AXS.pts.forEach(p=>pts.push(p));
   (S.cons||[]).forEach(sg=>sg.forEach(P=>{const q=S.Q(P);pts.push([q.x,q.z]);}));
-  if(axOn())S.axis.forEach(a=>{pts.push([a.qo.x,a.qo.z],[a.qt.x,a.qt.z]);});
+  if(axOn()||AXQ)S.axis.forEach(a=>{pts.push([a.qo.x,a.qo.z],[a.qt.x,a.qt.z]);});
+  if(AXQ)AXQ.pts.forEach(p=>pts.push(p));
   const PX=(S.persp&&!S.QH)?perspExtras(S):null;if(PX&&!state.sheet)PX.pts.forEach(p=>pts.push(p));
   const LPF=PX&&PX.pil&&PX.pil.tilt?0.36:0;   /* quadro inclinato: a sinistra la pianta pilota con l'alzato, la prospettiva nel resto del foglio */   /*SHEET: costruzione prospettica nel foglio*/
   {let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;pts.forEach(p=>{a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1]);});
@@ -3770,13 +4120,13 @@ function drawImage(cv,S,big){
    S.ex.cl.forEach(c=>{if(c.k==='v'){pts.push([cl(c.a.x,a0,a1),cl(c.a.z,b0,b1)],[cl(c.b.x,a0,a1),cl(c.b.z,b0,b1)]);}});}
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);});
   const pad=big?Math.min(90,Math.min(w,h)*0.14):14,lk=big?1.7:1;
-  const SPI=sheetPaper(w,h,big),PN=SPI?sheetPan(S):null,nS=PN?PN.n||1:1,bw=Math.max(0.5,x1-x0),bh=Math.max(0.5,z1-z0),sc=SPI?SPI.s/SH_MM/nS:Math.min((w*(1-LPF)-2*pad)/bw,(h-2*pad)/bh);
-  let mx=(x0+x1)/2-(SPI?0:w*LPF/2/sc),mz=(z0+z1)/2;
+  const ZMA=!!(big&&!window.__shEx);cv._zm=ZMA;if(big){const zb_=document.getElementById('shzoom');if(zb_){zb_.hidden=!ZMA;const o_=zb_.querySelector('.zp');if(o_)o_.textContent=Math.round(SHZ.z*100)+'%';}}const RB=((AXQ||PSQ||AXS)&&big&&!state.sheet)?190:0;const SPI=sheetPaper(w,h,big,ZMA),PN=SPI?sheetPan(S):null,nS=PN?PN.n||1:1,bw=Math.max(0.5,x1-x0),bh=Math.max(0.5,z1-z0),sc0=SPI?SPI.s/SH_MM/nS:Math.min((w*(1-LPF)-2*pad)/bw,(h-2*pad-RB)/bh);
+  const ZK=(ZMA&&SPI)?SHZ.z:1;let sc=sc0*(SPI?1:(ZMA?SHZ.z:1)),mx=(x0+x1)/2-(SPI?0:w*LPF/2/sc),mz=(z0+z1)/2-(SPI?0:RB/2/sc);if(ZMA&&!SPI&&(SHZ.z!==1||SHZ.x||SHZ.y)){mx-=SHZ.x/sc;mz+=SHZ.y/sc;}
   if(SPI){   /*SHEET: il foglio è il quadro: stessa scala del quadro (1:1, in prospettiva anche 1:n se così impaginato), squadratura, immagine entro il bordo*/
-    const m_=SH_MG,W_=SPI.d[0]*SH_MM,H_=SPI.d[1]*SH_MM,pan=PN?PN.pan:PX?(()=>{let a0=x0,a1=x1,b0=z0,b1=z1;PX.pts.forEach(p=>{a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1]);});return[(a0+a1)/2,(b0+b1)/2];})():[(m_.l-m_.r)/2*SH_MM,(H_-(m_.b+m_.t)*SH_MM)/2],fcx=SPI.fx+SPI.fw*(1+LPF)/2,fcy=SPI.fy+SPI.fh/2;
+    const m_=SH_MG,W_=SPI.d[0]*SH_MM,H_=SPI.d[1]*SH_MM,pan=PN?PN.pan:PX?(()=>{let a0=x0,a1=x1,b0=z0,b1=z1;PX.pts.forEach(p=>{a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1]);});return[(a0+a1)/2,(b0+b1)/2];})():AXQ?[(x0+x1)/2,(z0+z1)/2]:[(m_.l-m_.r)/2*SH_MM,(H_-(m_.b+m_.t)*SH_MM)/2],fcx=SPI.fx+SPI.fw*(1+LPF)/2,fcy=SPI.fy+SPI.fh/2;
     mx=pan[0]-(fcx-w/2)/sc;mz=pan[1]-(h/2-fcy)/sc;
     let a0=x0,a1=x1,b0=z0,b1=z1;if(PX)PX.pts.forEach(p=>{a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1]);});
-    const hw=SPI.fw*(1-LPF)/2/sc,hh=SPI.fh/2/sc;SPI.n=nS;
+    const hw=SPI.fw*(1-LPF)/2/(sc/ZK),hh=SPI.fh/2/(sc/ZK);SPI.n=nS;
     sheetPaint(ctx,SPI,w,h,big,true);
     {const FWm=(SPI.d[0]-SH_MG.l-SH_MG.r)*(1-LPF),FHm=SPI.d[1]-SH_MG.t-SH_MG.b,rF=Math.max((x1-x0)/SH_MM/FWm,(z1-z0)/SH_MM/FHm)*nS,rA=Math.max((a1-a0)/SH_MM/FWm,(b1-b0)/SH_MM/FHm)*nS;   /*avviso*/
       sheetAdvise(rF,rA,a0>=pan[0]-hw-1e-6&&a1<=pan[0]+hw+1e-6&&b0>=pan[1]-hh-1e-6&&b1<=pan[1]+hh+1e-6,big);}}
@@ -3788,20 +4138,21 @@ function drawImage(cv,S,big){
     ctx.save();clipOutObj();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.beginPath();q.forEach((P,i)=>{i?ctx.lineTo(X(P.x),Y(P.z)):ctx.moveTo(X(P.x),Y(P.z));});ctx.closePath();ctx.fillStyle='rgba(29,36,51,0.30)';ctx.fill();ctx.restore();});
   S.ex.sd.forEach(o=>{if(!o.img||!S.ex.shp.length)return;ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.fillStyle='#1d2433';   // vertici dell'ombra (corrispondono ai punti sul piano orizzontale)
     S.ex.shp.forEach(P=>{const q=S.Q(P);ctx.beginPath();ctx.arc(X(q.x),Y(q.z),2.4*lk,0,6.2832);ctx.fill();});ctx.restore();});
-  S.faces.forEach(f=>{if(!f.front)return;const c0=faceFill(f);if(!c0)return;const c=c0.map(v=>Math.round(v*255));
+  PH('fill');S.faces.forEach(f=>{if(!f.front||AXQ)return;const c0=faceFill(f);if(!c0)return;const c=c0.map(v=>Math.round(v*255));
     ctx.beginPath();f.idx.forEach((j,i)=>{const q=S.Qv[j];i?ctx.lineTo(X(q.x),Y(q.z)):ctx.moveTo(X(q.x),Y(q.z));});ctx.closePath();
     ctx.fillStyle='rgb('+c.join(',')+')';ctx.fill();});
   ctx.save();clipOutObj();S.ex.shFront.forEach(h=>{ctx.beginPath();h.forEach((P,i)=>{i?ctx.lineTo(X(P[0]),Y(P[1])):ctx.moveTo(X(P[0]),Y(P[1]));});ctx.closePath();ctx.fillStyle='rgba(29,36,51,0.30)';ctx.fill();});ctx.restore();   // ombra davanti alla figura
-  if(S.cons&&S.cons.length){ctx.save();ctx.strokeStyle='#7d93c4';ctx.lineWidth=0.7*lk;ctx.setLineDash([5*lk,3*lk]);ctx.lineCap='butt';
-    S.cons.concat(S.cons.sheet||[]).forEach(([a,b])=>{const p=S.Q(a),q=S.Q(b);ctx.beginPath();ctx.moveTo(X(p.x),Y(p.z));ctx.lineTo(X(q.x),Y(q.z));ctx.stroke();});ctx.restore();}   /* nel foglio anche quadrati, mediane e diagonali */
-  if(S.cons&&S.cons.hl){ctx.save();ctx.setLineDash([]);ctx.lineWidth=1.4*lk;[['gc','#2563eb'],['cc','#c2410c']].forEach(([k,c])=>{ctx.strokeStyle=c;S.cons.hl[k].forEach(([a,b])=>{const p=S.Q(a),q=S.Q(b);ctx.beginPath();ctx.moveTo(X(p.x),Y(p.z));ctx.lineTo(X(q.x),Y(q.z));ctx.stroke();});});ctx.restore();}   /* sfera: circonferenza massima (blu) e di contatto (arancio) */
+  if(AXQ)axSeqDraw(ctx,S,AXQ,X,Y,lk,big);if(AXS&&AXS.nw)axSeqDrawS(ctx,AXS,X,Y,lk,big);
+  if(S.cons&&S.cons.length&&!(AXS&&AXS.nw)&&!(PX&&PX.sph)){ctx.save();ctx.strokeStyle='#7d93c4';ctx.lineWidth=0.7*lk;ctx.setLineDash([5*lk,3*lk]);ctx.lineCap='butt';
+    S.cons.concat(S.cons.sheet||[]).forEach(([a,b],ci_)=>{if(AXS)PH(ci_<2?'ctr':ci_<6?'sq':'cir');const p=S.Q(a),q=S.Q(b);ctx.beginPath();ctx.moveTo(X(p.x),Y(p.z));ctx.lineTo(X(q.x),Y(q.z));ctx.stroke();});ctx.restore();}   /* nel foglio anche quadrati, mediane e diagonali */
+  if(S.cons&&S.cons.hl&&!(PX&&PX.sph)){ctx.save();ctx.setLineDash([]);ctx.lineWidth=1.4*lk;[['gc','#2563eb'],['cc','#c2410c']].forEach(([k,c])=>{ctx.strokeStyle=c;S.cons.hl[k].forEach(([a,b])=>{const p=S.Q(a),q=S.Q(b);ctx.beginPath();ctx.moveTo(X(p.x),Y(p.z));ctx.lineTo(X(q.x),Y(q.z));ctx.stroke();});});ctx.restore();}   /* sfera: circonferenza massima (blu) e di contatto (arancio) */
   ctx.lineCap='round';ctx.strokeStyle='#14161c';
-  S.edges.forEach(e=>{if(!e.draw)return;const a=S.Qv[e.a],b=S.Qv[e.b];
-    if(e.visible){ctx.setLineDash([]);ctx.lineWidth=2.3*lk;}else if(state.show.hidden){ctx.setLineDash([4*lk,3*lk]);ctx.lineWidth=1.1*lk;}else return;
+  PH('img');S.edges.forEach((e,ek)=>{if(!e.draw)return;const a=AXQ?AXQ.Pi[e.a]:S.Qv[e.a],b=AXQ?AXQ.Pi[e.b]:S.Qv[e.b];if(AXQ)PH(AXQ.ph[ek]);
+    if(e.visible||(AXQ&&AXQ.pre)||(PSQ&&!SEQ.fin)){ctx.setLineDash([]);ctx.lineWidth=2.3*lk;}else if(state.show.hidden){ctx.setLineDash([4*lk,3*lk]);ctx.lineWidth=1.1*lk;}else return;
     ctx.beginPath();ctx.moveTo(X(a.x),Y(a.z));ctx.lineTo(X(b.x),Y(b.z));ctx.stroke();});
   ctx.setLineDash([]);
   /*LAB*/cv._lpk=null;if(state.lab)labImage(ctx,S,X,Y,lk);
-  if(S.rp&&state.show.rays){ctx.fillStyle='#c4411c';S.rp.forEach(P=>{const q=S.Q(P);ctx.beginPath();ctx.arc(X(q.x),Y(q.z),2.6*lk,0,6.2832);ctx.fill();});}   // immagini dei punti limite toccati dai raggi
+  if(AXS)PH('pts');if(S.rp&&state.show.rays&&!(AXS&&AXS.nw)&&!(PX&&PX.sph)){ctx.fillStyle='#c4411c';S.rp.forEach(P=>{const q=S.Q(P);ctx.beginPath();ctx.arc(X(q.x),Y(q.z),2.6*lk,0,6.2832);ctx.fill();});}   // immagini dei punti limite toccati dai raggi
   if(state.shadow&&state.show.srays&&S.ex.lg){   // costruzione dell'ombra: verticali, raggi luminosi (→ punto di fuga / immagine della sorgente), proiezioni dei raggi sul piano
     ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.lineWidth=1.1*lk;
     const seg=(a,b,col,dash)=>{ctx.strokeStyle=col;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(X(a.x),Y(a.z));ctx.lineTo(X(b.x),Y(b.z));ctx.stroke();};
@@ -3859,11 +4210,11 @@ function drawImage(cv,S,big){
     {const e=X(a.x)>=X(b.x)?a:b,nm=tx('tr.'+t.key),f=big?12:9;ctx.font='600 '+f+'px "IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
       const tw=ctx.measureText(nm).width,lx=Math.max(2,Math.min(w-2-tw,X(e.x)-tw-4)),ly=Math.max(f+2,Math.min(h-3,Y(e.z)-5*lk));
       ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(nm,lx,ly);ctx.fillStyle='#b5560c';ctx.fillText(nm,lx,ly);}});
-  if(axOn())S.axis.forEach((a,i)=>{ctx.strokeStyle=CSSC.ax[i];ctx.lineWidth=1.6*lk;ctx.beginPath();ctx.moveTo(X(a.qo.x),Y(a.qo.z));ctx.lineTo(X(a.qt.x),Y(a.qt.z));ctx.stroke();});
+  PH('axes');if(axOn()||AXQ)S.axis.forEach((a,i)=>{ctx.strokeStyle=CSSC.ax[i];ctx.lineWidth=1.6*lk;ctx.beginPath();ctx.moveTo(X(a.qo.x),Y(a.qo.z));ctx.lineTo(X(a.qt.x),Y(a.qt.z));ctx.stroke();});
   // gradi di inclinazione degli assi sull'immagine (solo assonometrie)
   const fnt=(big?15:11),mono='"IBM Plex Mono",monospace';
   S.axis.forEach((a,i)=>{
-    if(!axOn())return;
+    if(!(axOn()||AXQ))return;
     const d=state.mode==='persp'?null:axAng(a),ox=X(a.qo.x),oy=Y(a.qo.z),tx_=X(a.qt.x),ty_=Y(a.qt.z);
     ctx.font='500 '+fnt+'px '+mono;ctx.textBaseline='alphabetic';
     if(big&&d!==null){
@@ -3883,6 +4234,8 @@ function drawImage(cv,S,big){
     if(!big){ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(txt,lx,ly);}
     ctx.fillText(txt,lx,ly);ctx.textAlign='left';
   });
+  if(PSQ||AXS)seqAxUnhook(ctx);
+  if(AXQ){seqAxUnhook(ctx);S.axis.forEach(a=>{if(a._qt0)a.qt=a._qt0;});}
 }
 
 /* ------------------------------------------------------------- readout */
@@ -3979,6 +4332,10 @@ const qchipsEl=document.getElementById('quadro-chips');
 const tiltEl=document.getElementById('tilt-chips');
 [['solid','tiltSolid'],['quadro','tiltQuadro']].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.dataset.i18n=t;b.dataset.t=k;b.setAttribute('aria-pressed',String(k===state.tilt));
   b.addEventListener('click',()=>{if(state.tilt===k)return;state.tilt=k;syncUI();update();goTo(viewFor('3d',lastS));setViewBtn('3d');view.lock=null;});tiltEl.appendChild(b);});
+const baseEl=document.getElementById('base-chips');
+const baseEff=()=>state.base&&state.base!=='auto'?state.base:(state.mode==='obl'&&state.quadro!=='H'?'xz':'xy');
+[['xy','x–y'],['xz','x–z'],['yz','y–z']].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.dataset.b=k;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{if(baseEff()===k&&state.base===k)return;state.base=k;state.sa=[state.psi,state.phi,state.theta];syncUI();update();});baseEl.appendChild(b);});
 const monEl=document.getElementById('mon-chips');
 [['open','monOpen'],['flat','monFlat']].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.dataset.i18n=t;b.dataset.m=k;b.setAttribute('aria-pressed','false');
   b.addEventListener('click',()=>k==='flat'?flatSheet():openPlanes());monEl.appendChild(b);});
@@ -4099,7 +4456,7 @@ document.getElementById('ribpl').addEventListener('click',function(){const rb=la
 
 /* ------------------------------------------------- salva / riapri la scena, link */
 const SC_SKIP=['sel','shV','solo','rib','ribT','meas','measT','labAnim','sheet','labVs'];   // selezioni e animazioni: non fanno parte della scena
-const SC_ENUM={tilt:['solid','quadro'],quadro:['V','H'],shMode:['par','pt'],cutO:['po','pv','pl'],cutK:['front','back'],ribPl:['auto','po','pv','pl'],labSel:['A','B','C','D'],ePrel:['free','r','s'],eRpl:['free','a','b'],eSrel:['free','inc','par','a','b'],eAk:['gen','vPO','vPV','pLT','hPO','fPV','pPL','rP'],eBk:['gen','vPO','vPV','pLT','hPO','fPV','pPL'],labPl:['po','pv','pl'],aAx:['x','y','z'],bAx:['x','y','z'],cAx:['x','y','z'],dAx:['x','y','z']};
+const SC_ENUM={base:['auto','xy','xz','yz'],tilt:['solid','quadro'],quadro:['V','H'],shMode:['par','pt'],cutO:['po','pv','pl'],cutK:['front','back'],ribPl:['auto','po','pv','pl'],labSel:['A','B','C','D'],ePrel:['free','r','s'],eRpl:['free','a','b'],eSrel:['free','inc','par','a','b'],eAk:['gen','vPO','vPV','pLT','hPO','fPV','pPL','rP'],eBk:['gen','vPO','vPV','pLT','hPO','fPV','pPL'],labPl:['po','pv','pl'],aAx:['x','y','z'],bAx:['x','y','z'],cAx:['x','y','z'],dAx:['x','y','z']};
 const SC_LAY=['inset','left','image'],SC_VB=['3d','top','side','eye'];
 const r4=v=>Math.round(v*1e4)/1e4;
 function sceneObj(full,lay){
@@ -4369,7 +4726,8 @@ function syncUI(){
     if(mr.kind!=='logo')document.getElementById('msr-note').textContent=tx('ms.rng')+(lang==='zh'?'':' ')+rg(tx('ms.'+mr.kind),mr.s)+(box?' · '+rg(tx('ms.wid'),mr.s2):'')+(two?' · '+rg(tx('ms.h'),mr.h):'')+(lang==='zh'?'。':'.');}
   const mon=state.mode==='monge',ob=state.mode==='ortho'||state.mode==='obl';
   document.getElementById('sec-mon').style.display=mon?'':'none';document.getElementById('monbar').hidden=!mon;
-  document.getElementById('tilt-box').style.display=((ob||state.mode==='persp')&&(Math.abs(state.psi)>0.01||Math.abs(state.phi)>0.01||Math.abs(state.theta)>0.01)&&state.tilt==='quadro')?'':'none';
+  document.getElementById('base-box').style.display=((state.mode==='ortho'||state.mode==='obl')&&!state.lab)?'':'none';baseEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.b===baseEff())));document.getElementById('base-note').textContent=tx('baseNote');
+  document.getElementById('tilt-box').style.display=((ob||state.mode==='persp')&&(Math.abs(state.psi)>0.01||Math.abs(state.phi)>0.01||Math.abs(state.theta)>0.01||state.tilt==='solid'))?'':'none';
   tiltEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===state.tilt)));
   document.getElementById('tilt-note').textContent=tx(state.tilt==='quadro'?'tnQ':'tnS');
   monEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.m==='open'&&state.ang<=0.5)||(b.dataset.m==='flat'&&state.ang>=89.5))));
@@ -4407,13 +4765,13 @@ function syncUI(){
 function applyPreset(id,animate){
   const p=PRESETS.find(x=>x.id===id);/*LAB*/
   if(state.solid==='ent'&&p.mode!=='monge'){state.isoOn=false;state.solid='cubo';refreshSolid();}   /* enti geometrici: solo proiezioni ortogonali */
-  state.preset=id;state.modified=false;state.theta=0;state.sel=null;state.shV=null;
+  state.preset=id;state.base='auto';state.modified=false;state.theta=0;state.sel=null;state.shV=null;
   ['mode','psi','phi','alpha','q'].forEach(k=>{if(p[k]!==undefined)state[k]=p[k];});
   ['D','Ez','Ex'].forEach(k=>{if(p[k]!==undefined)state[k]=p[k]*M;});
   state.tilt=p.tilt||((p.mode==='ortho'||p.mode==='obl')?'quadro':'solid');
   state.scale=p.mode==='persp'?2.4:p.mode==='monge'?1:1.25;if(state.ms){clampMeas();refreshSolid(true);}state.h=0;state.quadro=p.quadro||'V';state.d=1.5;state.dl=null;state.mh=0.5*M;state.ang=0;angAnim=null;
   if(p.mode==='monge'||p.mode==='persp'){view.lock=null;setViewBtn('3d');}
-  syncUI();update();
+  state.sa=[state.psi,state.phi,state.theta];syncUI();update();
   if(id==='pa'&&!state.cut&&(state.solid==='cilindro'||state.solid==='cono')&&lastS&&lastS.W){const C=lastS.W[state.solid==='cilindro'?8:5];if(C){const u=M/MOD_U;state.Ex=Math.round((C.x+(C.y+state.D)*Math.tan(Math.PI/6))/u*4)/4*u;syncUI();update();}}   /* cono e cilindro: il quadrato ruota con il punto di vista, quindi l'accidentale sposta O di lato (circa 30°) */
   if(animate&&!view.lock)goTo(viewFor('3d',lastS));
 }
@@ -5049,7 +5407,7 @@ function labPts3D(S){   // pallini e numeri dei punti della curva nello spazio: 
   const lt=state.show.letters?labLetters():[],on=solidGroup.visible&&lt.length>0,tris=on?vtxTris(S):[];
   const W=lt.map(l=>labW(S,l.P)),vis=lt.map((l,k)=>on&&!vtxHidden(W[k],tris));
   setPoints(LAB_3.verts,W.filter((w,k)=>vis[k]));
-  for(let k=0;k<LAB_NL;k++){const id='xq'+k;if(k<lt.length&&vis[k])labLetterSet(id,LC(lt[k].ch),labOut(S,lt,W[k]),true,0,0);else labels[id].on=false;}
+  for(let k=0;k<LAB_NL;k++){const id='xq'+k;if(k<lt.length&&vis[k])labLetterSet(id,LC(lt[k].ch),labOut(S,lt,W[k]).applyMatrix4(rig.matrix),true,0,0);else labels[id].on=false;}
   labCamKey=labCamSig();}
 function labCamSync(){   // il punto di vista è cambiato: si rivede cosa è nascosto
   if(!state.lab){if(!state.labVs||!lastS||!vtxOn(lastS)||labCamSig()===labCamKey)return;labCamKey=labCamSig();vtxSel(lastS);return;}

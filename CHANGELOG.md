@@ -2,6 +2,27 @@
 
 All notable changes to ZYpsilon. Dates are release dates. · [Italiano](#italiano) · [中文](#中文)
 
+## 1.3.4 — 2026-12-11
+
+### Added
+- **Move the drawing on the sheet** in axonometry and perspective (also in the Intersection Lab): drag the drawing; dashed guides show its distance in millimetres from the four sides of the frame (steps of 5 mm), double-click puts it back in the centre. In the 3D view the picture plane and the ground plane follow the sheet.
+- **Drawing sequence** in every axonometry example, now also for the cone and the cylinder (circumscribed square, diagonals, medians and the eight points of the circle) and with the shadow as the last step.
+- **Geometric entities**: a line can lie in **both planes α and β** (it is their line of intersection; its traces are where the traces of the planes meet). Available for r and for s.
+- **Examples**: lines of intersection of two planes (general and ⊥ VP, ⊥ HP and ⊥ VP, ⊥ VP and ⊥ LP, general and ⊥ LP), two intersecting lines, a point on a line, a pentagonal prism in general position, a hexagonal prism in reduced cavalier axonometry.
+
+### Changed
+- **Crowded letters**: when the point letters are dense they get smaller; if they still overlap they are left out (the point stays).
+- **Letters in perspective** follow the same rules as in orthogonal projections and axonometry: they avoid the construction lines and the other labels, and shrink and disappear with the zoom; the same holds for T1, T2…, D1, D2, P, PT and O.
+- **Axonometry examples** open in the standard views (the same as the preset buttons).
+- **Intersection Lab**: the *Letters* selector appears only when there is a choice (letters of the intersection to show).
+- **Geometric entities**: point P, line r and line s share the same *Position* menu and the wording of belonging (*Lies on r*, *Lies in α*, *Lies in α and β*, *Intersects r*, *Parallel to r*).
+- **Preview** in the corner: only the plane symbols (VP, HP, LP), so the whole drawing is always visible.
+- Terminology reviewed and harmonised in English, Italian and Chinese.
+- **Examples menu** revised: 50 configurations; the frontal perspective compositions replace the central ones.
+
+### Fixed
+- Changing the length of an edge in the vertex card resizes the solid again (also in the Intersection Lab).
+
 ## 1.3.3 — 2026-12-07
 
 ### Added
@@ -141,6 +162,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 ---
 
 ## Italiano
+**1.3.4** — **Spostamento del disegno nel foglio** in assonometria e prospettiva (anche nel laboratorio di compenetrazione), con le guide che danno la distanza in millimetri dai lati della squadratura; nella vista 3D quadro e piano orizzontale seguono il foglio. **Sequenza di disegno** in tutti gli esempi di assonometria, anche per cono e cilindro e con l'ombra. **Enti geometrici**: una retta può appartenere **ad α e a β** (è la loro retta d'intersezione); punto, rette r e s hanno lo stesso menù *Posizione* con i termini dell'appartenenza. Lettere: rimpiccioliscono quando sono fitte e, in prospettiva, seguono le stesse regole di proiezioni ortogonali e assonometria. Selettore *Lettere* del laboratorio solo quando c'è una scelta; anteprima con le sole sigle dei piani; esempi di assonometria nelle viste standard; terminologia rivista nelle tre lingue; menù Esempi rivisto (50 configurazioni, con le rette d'intersezione di due piani, le rette incidenti e il punto su una retta). Corretto: la lunghezza di uno spigolo modificata nella scheda del vertice ridimensiona di nuovo il solido.
+
 **1.3.3** — **Sequenza di disegno** (tasto sul foglio, con Indietro / Avanti / Riproduci, numero del passo e didascalia): la costruzione si vede passo per passo, nell'ordine in cui si disegna a mano, con il passo attivo evidenziato; disponibile nelle proiezioni ortogonali (solidi con base inclinata, sezioni con piano di taglio, casi di base), nelle assonometrie oblique e ortogonali e in prospettiva. **Sfera passo per passo** nelle tre proiezioni: Monge (6 passi), assonometria obliqua (7 passi, piano meridiano ribaltato e paralleli, con il triangolo sulla direzione D∞), assonometria ortogonale (5 passi), prospettiva (9 passi: sezioni orizzontali con inviluppo, quadrati paralleli al quadro e **profilo** per le altezze delle sezioni); in prospettiva la sfera ha una sola costruzione (centrale, con P, D e D′): frontale e accidentale coincidono. **Prospettiva a tre punti di fuga**: il **profilo laterale** sta di fianco all'immagine, ruotato in modo che il quadro sia verticale, e la **pianta è ribaltata sotto la linea di terra**; le quote si portano dal profilo alle tracce T1, T2 … e le ascisse dalla pianta, con le visuali da O e O′ verso i punti di fuga (sostituisce i due piccoli riquadri a sinistra). **Prospettiva**: linea d'orizzonte continua; i punti di distanza D e D′ segnano la diagonale della base del cubo sia in prospettiva sia nella pianta ribaltata; si disegnano solo i punti di fuga usati dalle linee del solido. **Correzione**: nel laboratorio di compenetrazione, in planometrica, planometrica ribassata e militare, le lettere dei punti della curva nello spazio 3D comparivano lontano dai punti.
 
 **1.3.2** — **Laboratorio di compenetrazione**: vertici, spigoli e facce si selezionano **solo nella vista 3D** (in proiezioni ortogonali, assonometria e prospettiva), con l'evidenziazione nel punto giusto; tre cursori ruotano il solido attorno agli **assi assoluti della scena**. **Foglio con formato**: zoom e spostamento come nel foglio senza formato. Lettere sempre a 7 pt (tasto 10/7 eliminato), tasti *Lettere* e *Zoom* non più sovrapposti, titoli dei piani (PV, PL, PO…) sempre sopra le lettere dei vertici. Niente più lettere degli enti geometrici sparse nel 3D passando al laboratorio. Corretta la modifica delle coordinate di un vertice selezionato.
@@ -158,6 +181,8 @@ First public release: Monge projections, orthogonal and oblique axonometry, pers
 **1.2.0** — Nuovo *Laboratorio di compenetrazione* (due solidi, piano secante scorrevole e animabile, punti della curva in Monge e assonometria); *retta di fuga dei raggi luminosi* tratteggiata; nelle ombre si disegnano solo i raggi dei vertici che delimitano il contorno; lettere del lab che si toccano si spostano da sole e sono un po' più piccole; revisione linguistica in italiano, inglese e cinese; funzionamento offline di `index.html`; README in inglese, italiano e cinese.
 
 ## 中文
+**1.3.4** — 在轴测图和透视中可**在图纸上移动图样**（相贯实验室中亦可），虚线标出到图框四边的毫米距离；三维视图中画面和基面随图纸移动。所有轴测示例均有**作图步骤**，圆锥、圆柱及阴影亦然。**几何元素**：直线可**同在 α 与 β 内**（即两平面的交线）；点、直线 r 和 s 使用相同的“位置”菜单和从属关系用语。字母密集时自动缩小；透视中的字母与正投影、轴测图规则一致。相贯实验室的“字母”选择器仅在有可选项时显示；小预览只显示投影面代号；轴测示例采用标准视图；三种语言的术语经过统一；示例菜单修订为 50 个场景（新增两平面交线、相交直线、直线上的点）。修正：在顶点卡片中修改棱长后立体重新按尺寸变化。
+
 **1.3.3** — **作图步骤**（图纸上的按钮，含上一步/下一步/播放、步骤计数和说明）：按手绘顺序逐步显示作图，当前步骤高亮；适用于正投影（底面倾斜的立体、带截平面的截切、基本情形）、斜轴测与正轴测以及透视。**球的作图**在三种投影中分步显示：正投影（6 步）、斜轴测（7 步）、正轴测（5 步）、透视（9 步：水平截面及其包络、平行于画面的正方形，以及给出截面高度的**侧视图**）；透视中球只有一种作法（中心透视，含 P、D、D′）。**三点透视**（画面倾斜）：**侧视图**置于图像一侧并转至画面垂直，**平面图折倒在地平线下方**；高度由侧视图引到迹点 T1、T2 …，横坐标由平面图引上来，并有从 O 和 O′ 到灭点的视线（取代左侧两个小面板）。**透视**：视平线为实线；距离点 D、D′ 在透视图和折倒平面图中都标出立方体底面的对角线；只绘制立体线条用到的灭点。**修正**：相贯实验室中，在平面轴测、降低平面轴测和军事轴测下，三维视图里曲线点的字母远离相应的点。
 
 **1.3.2** — **相贯实验室**：顶点、棱和面仅在三维视图中选取（正投影、轴测图和透视中均可），高亮显示位置正确；三个滑块可绕场景的**绝对坐标轴**旋转立体。**带幅面的图纸**：可缩放和平移，与无幅面图纸相同。字母在图纸上固定为 7 pt（取消 10/7 按钮），“字母”与“缩放”按钮不再重叠，投影面标题（PV、PL、PO……）始终位于顶点字母上方。修复了修改所选顶点坐标无效的问题。
